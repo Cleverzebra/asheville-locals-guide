@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carl &amp; Stuart in Asheville</title>
+<meta name="description" content="A living local guide built for Carl and Stuart in Biltmore Forest: live music for Springsteen and Etheridge tastes, OLLI and lecture nights, new restaurants and white wine, gentle walks and flat rail-trail rides, grandkid outings from toddler to twelve, the full farmers market grid, and off-the-beaten-path day trips - with a calendar that rebuilds itself every time the page opens.">
+<style>
+/* ===========================================================
+   Carl & Stuart in Asheville - Blue Ridge edition
+   of the family field-guide design system.
+   Light + dark aware, print friendly, fully responsive.
+   =========================================================== */
+
+:root {
+  --navy:      #26435a;            /* blue ridge dusk */
+  --navy-2:    #35597a;
+  /* stays dark in BOTH themes - surfaces carrying white text */
+  --navy-deep:   #26435a;
+  --navy-deep-2: #35597a;
+  --teal:      #2e7a53;            /* mountain green */
+  --teal-soft: #ddebe0;
+  --sand:      #f7f1e5;
+  --sand-2:    #efe5d2;
+  --coral:     #cf5f38;            /* sunset over the French Broad */
+  --coral-2:   #f0a488;
+  --gold:      #d19a2f;            /* goldenrod / fall ridge */
+  --ink:       #22303a;
+  --ink-soft:  #4c5c66;
+  --line:      #e2d9c8;
+  --card:      #ffffff;
+  --bg:        #fbf7ef;
+  --shadow:    0 1px 2px rgba(38,67,90,.06), 0 8px 24px rgba(38,67,90,.08);
+  --radius:    16px;
+  --maxw:      1140px;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy: #cfe2ea; --navy-2:#9fc0cf;
+    --navy-deep:#1b3446; --navy-deep-2:#264a63;
+    --sand:#182430; --sand-2:#1d2c3a;
+    --ink:#e8eef0; --ink-soft:#a9bcc2;
+    --line:#2a3d4a; --card:#152330; --bg:#0e1a24;
+    --teal:#5ec08d; --teal-soft:#1a3b2c;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"] {
+  --navy: #cfe2ea; --navy-2:#9fc0cf;
+  --navy-deep:#1b3446; --navy-deep-2:#264a63;
+  --sand:#182430; --sand-2:#1d2c3a;
+  --ink:#e8eef0; --ink-soft:#a9bcc2;
+  --line:#2a3d4a; --card:#152330; --bg:#0e1a24;
+  --teal:#5ec08d; --teal-soft:#1a3b2c;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Top nav ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
+.brand { font-family: var(--serif); font-weight: 700; color: var(--navy);
+  font-size: 1.05rem; white-space: nowrap; display:flex; align-items:center; gap:8px; }
+.brand:hover { text-decoration: none; }
+.brand .dot { color: var(--coral); }
+.navlinks { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+.navlinks a {
+  color: var(--ink-soft); font-size: .82rem; font-weight: 600;
+  padding: 6px 10px; border-radius: 999px; letter-spacing: .01em;
+}
+.navlinks a:hover { background: var(--teal-soft); color: var(--navy); text-decoration: none; }
+.navlinks a.active { background: var(--navy-deep); color: #fff; }
+
+@media (max-width: 860px) {
+  .topbar .wrap { height: auto; flex-direction: column; align-items: stretch; gap: 0; padding-top: 8px; }
+  .brand { justify-content: center; padding-bottom: 6px; }
+  .navlinks { margin-left: 0; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    gap: 6px; padding: 2px 2px 10px; scrollbar-width: none; }
+  .navlinks::-webkit-scrollbar { display: none; }
+  .navlinks a { flex: 0 0 auto; white-space: nowrap; font-size: .85rem; padding: 7px 12px;
+    background: var(--card); border: 1px solid var(--line); }
+  .navlinks a.active { border-color: var(--navy); }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background:
+    radial-gradient(1200px 400px at 80% -10%, color-mix(in srgb, var(--gold) 26%, transparent), transparent),
+    linear-gradient(135deg, var(--navy-deep), var(--navy-deep-2));
+  color: #f4efe4; padding: 56px 0 62px; position: relative; overflow: hidden;
+}
+.hero .wrap { position: relative; z-index: 2; }
+.hero .eyebrow { text-transform: uppercase; letter-spacing: .22em; font-size: .72rem;
+  color: var(--coral-2); font-weight: 700; margin: 0 0 14px; }
+.hero h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.3rem);
+  line-height: 1.05; margin: 0 0 16px; color: #fff; }
+.hero p { font-size: 1.08rem; max-width: 620px; color: #dfe8ea; margin: 0; }
+.hero .wave { position:absolute; left:0; right:0; bottom:-1px; height:40px; z-index:1;
+  background: var(--bg);
+  -webkit-mask: radial-gradient(24px at 24px 40px, transparent 98%, #000) repeat-x;
+  mask: radial-gradient(24px at 24px 40px, transparent 98%, #000) repeat-x;
+  -webkit-mask-size: 48px 40px; mask-size: 48px 40px; }
+
+/* hero photo layout */
+.herogrid { display:grid; grid-template-columns: 1.5fr 1fr; gap: 36px; align-items:center; }
+@media (max-width: 820px){ .herogrid { grid-template-columns: 1fr; } }
+.heroshot { justify-self:center; background:#fff; padding:10px 10px 14px; border-radius:6px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35); transform: rotate(2deg); max-width: 300px; }
+.heroshot img { display:block; border-radius:2px; }
+.heroshot figcaption { font-size:.78rem; color:#4c5c66; text-align:center; padding-top:8px;
+  font-family: var(--serif); font-style: italic; }
+@media (max-width: 820px){ .heroshot { max-width: 260px; margin-top: 6px; } }
+
+/* ---------- Section headings ---------- */
+main { padding: 40px 0 80px; }
+.section { margin: 46px 0; scroll-margin-top: 76px; }
+.section > h2 {
+  font-family: var(--serif); font-size: 1.7rem; color: var(--navy);
+  margin: 0 0 6px; display: flex; align-items: center; gap: 12px;
+}
+.section > h2 .ic { font-size: 1.5rem; }
+.section > .lede { color: var(--ink-soft); margin: 0 0 22px; max-width: 720px; }
+h3 { font-family: var(--serif); color: var(--navy); font-size: 1.25rem; margin: 30px 0 12px; }
+.kicker { text-transform: uppercase; letter-spacing: .18em; font-size: .7rem;
+  font-weight: 700; color: var(--coral); margin: 0 0 4px; }
+
+/* ---------- Cards ---------- */
+.grid { display: grid; gap: 18px; }
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px){ .grid.cols-2, .grid.cols-3 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 18px 16px; box-shadow: var(--shadow); position: relative;
+}
+.card h4 { margin: 0 0 4px; font-size: 1.06rem; color: var(--navy);
+  font-family: var(--sans); font-weight: 700; }
+.card .where { font-size: .8rem; color: var(--teal); font-weight: 600; margin: 0 0 8px;
+  display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+.card p { margin: 8px 0; font-size: .93rem; }
+.card .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+/* ---------- Tags / pills ---------- */
+.tag { display: inline-flex; align-items:center; gap:4px;
+  font-size: .72rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+  background: var(--sand-2); color: var(--ink-soft); border: 1px solid var(--line); }
+.tag.free   { background: #e5f3e8; color: #1f7a4d; border-color:#bfe3ca; }
+.tag.cheap  { background: #eaf1fb; color: #2b5fa8; border-color:#c7d9f2; }
+.tag.mod    { background: #fbf0e2; color: #b9741a; border-color:#f0d9b6; }
+.tag.season { background: var(--teal-soft); color: var(--teal); border-color: transparent; }
+.tag.close  { background:#e9f2ea; color:#2e7a53; border-color:#c7dfcd; }
+.tag.kids   { background:#fdf2e3; color:#b9741a; border-color:#f0dcbb; }
+.tag.rain   { background:#e8eef8; color:#4a5fa8; border-color:#ccd8ef; }
+.tag.date   { background:#fdeaee; color:#c04a6b; border-color:#f5c9d4; }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .tag.free{background:#14331f;color:#7fd6a0;border-color:#1f5236}
+  :root:not([data-theme="light"]) .tag.cheap{background:#132a44;color:#8fb8ec;border-color:#244163}
+  :root:not([data-theme="light"]) .tag.mod{background:#3a2a12;color:#e2b06a;border-color:#5a411c}
+  :root:not([data-theme="light"]) .tag.close{background:#12301f;color:#7ed3a3;border-color:#1e4d33}
+  :root:not([data-theme="light"]) .tag.kids{background:#39290f;color:#e6b76c;border-color:#584019}
+  :root:not([data-theme="light"]) .tag.rain{background:#1a2440;color:#9fb2e8;border-color:#2c3a60}
+  :root:not([data-theme="light"]) .tag.date{background:#3a1a24;color:#eb9bb4;border-color:#57293a}
+}
+:root[data-theme="dark"] .tag.free{background:#14331f;color:#7fd6a0;border-color:#1f5236}
+:root[data-theme="dark"] .tag.cheap{background:#132a44;color:#8fb8ec;border-color:#244163}
+:root[data-theme="dark"] .tag.mod{background:#3a2a12;color:#e2b06a;border-color:#5a411c}
+:root[data-theme="dark"] .tag.close{background:#12301f;color:#7ed3a3;border-color:#1e4d33}
+:root[data-theme="dark"] .tag.kids{background:#39290f;color:#e6b76c;border-color:#584019}
+:root[data-theme="dark"] .tag.rain{background:#1a2440;color:#9fb2e8;border-color:#2c3a60}
+:root[data-theme="dark"] .tag.date{background:#3a1a24;color:#eb9bb4;border-color:#57293a}
+
+/* ---------- Callout ---------- */
+.callout { border-left: 4px solid var(--coral); background: var(--sand);
+  border-radius: 10px; padding: 14px 16px; margin: 18px 0; font-size: .92rem; }
+.callout.tip { border-color: var(--teal); }
+.callout strong { color: var(--navy); }
+
+/* ---------- Tables ---------- */
+.tablewrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line);
+  box-shadow: var(--shadow); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; background: var(--card); }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line);
+  font-size: .9rem; vertical-align: top; }
+thead th { background: var(--navy-deep); color: #fff; font-size: .78rem;
+  text-transform: uppercase; letter-spacing: .06em; position: sticky; top: 0; }
+tbody tr:hover { background: color-mix(in srgb, var(--teal-soft) 50%, transparent); }
+td .mo { font-weight: 700; color: var(--coral); }
+
+/* ---------- Month cards ---------- */
+.calgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 860px){ .calgrid { grid-template-columns: repeat(2,1fr);} }
+@media (max-width: 520px){ .calgrid { grid-template-columns: 1fr;} }
+.mcard { background: var(--card); border:1px solid var(--line); border-radius: 14px;
+  padding: 14px; box-shadow: var(--shadow); }
+.mcard h4 { margin:0 0 8px; color: var(--coral); font-family: var(--serif);
+  font-size: 1.05rem; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.mcard ul { margin: 0; padding-left: 16px; font-size: .84rem; }
+.mcard li { margin: 4px 0; }
+.mcard.now { border-color: var(--coral); box-shadow: 0 0 0 2px color-mix(in srgb, var(--coral) 35%, transparent), var(--shadow); }
+.mcard.now h4::after { content:"← this month"; font-family:var(--sans); font-size:.64rem;
+  font-weight:700; color:var(--coral); margin-left:8px; letter-spacing:.06em; }
+
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--line); background: var(--sand);
+  padding: 30px 0; margin-top: 60px; color: var(--ink-soft); font-size: .85rem; }
+footer .wrap { display:flex; flex-wrap:wrap; gap: 14px; justify-content: space-between; }
+footer a { color: var(--teal); }
+
+/* ---------- Misc ---------- */
+.small { font-size: .8rem; color: var(--ink-soft); }
+.divider { height:1px; background: var(--line); border:0; margin: 34px 0; }
+ul.clean { list-style: none; padding-left: 0; }
+ul.clean li { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.vnote { font-size:.78rem; color: var(--ink-soft); font-style:italic; margin-top:10px; }
+dl.facts { margin:10px 0 0; font-size:.86rem; }
+dl.facts dt { font-weight:700; color: var(--navy); margin-top:8px; }
+dl.facts dd { margin:2px 0 0; color: var(--ink-soft); }
+
+/* ---------- Playbooks ---------- */
+.playbooks { display:grid; grid-template-columns: repeat(3,1fr); gap:16px; margin-top:22px; }
+@media (max-width: 980px){ .playbooks { grid-template-columns:1fr 1fr; } }
+@media (max-width: 620px){ .playbooks { grid-template-columns:1fr; } }
+.playbook { background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:18px; box-shadow:var(--shadow); position:relative; }
+.playbook .pbwho { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em;
+  color:var(--coral); margin:0 0 4px; }
+.playbook h4 { margin:0 0 10px; font-family:var(--serif); color:var(--navy); font-size:1.12rem; }
+.playbook ol { margin:0; padding-left:18px; font-size:.86rem; }
+.playbook ol li { margin:6px 0; }
+.playbook .pbcost { display:inline-block; margin-top:12px; font-size:.74rem; font-weight:700;
+  background:var(--teal-soft); color:var(--teal); border-radius:999px; padding:3px 10px; }
+
+/* ---------- App shell ---------- */
+html{scroll-padding-top:118px;}
+[hidden]{display:none !important;}
+.navlinks a{cursor:pointer;}
+
+.filterbar{position:sticky;top:60px;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.filterbar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;}
+.filterbar .flabel{font-size:.78rem;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em;margin-right:2px;}
+.chip{font-size:.82rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .12s ease;font-family:var(--sans);}
+.chip:hover{border-color:var(--teal);}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal);}
+.fcount{margin-left:auto;font-size:.8rem;color:var(--ink-soft);}
+
+.pickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:6px 0 8px;}
+@media(max-width:980px){.pickgrid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.pickgrid{grid-template-columns:1fr;}}
+.pick{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px 18px;box-shadow:var(--shadow);color:var(--ink);
+  transition:transform .14s ease,border-color .14s ease;}
+.pick:hover{text-decoration:none;transform:translateY(-3px);border-color:var(--teal);}
+.pick .pic{font-size:1.9rem;}
+.pick .plabel{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:1.18rem;}
+.pick .parrow{color:var(--coral);font-weight:700;font-size:.85rem;}
+
+@media(max-width:860px){
+  html{scroll-padding-top:160px;}
+  .filterbar{top:91px;}
+  .filterbar .wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .filterbar .wrap::-webkit-scrollbar{display:none;}
+  .chip{flex:0 0 auto;white-space:nowrap;}
+  .fcount{display:none;}
+}
+
+.guidehead{margin:6px 0 8px;padding-top:8px;}
+.guidehead .guidetitle{font-size:1.9rem;margin:4px 0 0;}
+.backtop{margin:26px 0 0;}
+.backtop a{display:inline-block;font-size:.85rem;color:var(--teal);font-weight:700;}
+.homeintro{font-size:1.05rem;color:var(--ink-soft);max-width:64ch;margin:2px 0 18px;}
+.nowline{margin:14px 0 0;font-size:.95rem;color:var(--coral-2);font-weight:600;}
+
+/* drive-time ring strip */
+.rings { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0 6px; }
+@media(max-width:900px){ .rings{grid-template-columns:1fr 1fr;} }
+@media(max-width:520px){ .rings{grid-template-columns:1fr;} }
+.ring { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--teal);
+  border-radius:12px; padding:13px 15px; box-shadow:var(--shadow); }
+.ring .rt { font-family:var(--serif); font-weight:700; color:var(--navy); font-size:1rem; margin:0 0 3px; }
+.ring p { margin:0; font-size:.82rem; color:var(--ink-soft); }
+.ring.r2 { border-left-color:var(--gold); }
+.ring.r3 { border-left-color:var(--coral); }
+.ring.r4 { border-left-color:#7a4fb0; }
+
+@media print {
+  .topbar, .filterbar, footer .backlink { display:none; }
+  body { background:#fff; }
+  .card, .mcard, .tablewrap { box-shadow:none; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#home">⛰️ Carl &amp; Stuart <span class="dot">·</span> Asheville</a>
+    <nav class="navlinks"><a href="#home">Start</a><a href="#mus">Music</a><a href="#ide">Talks &amp; Ideas</a><a href="#stg">Screen &amp; Stage</a><a href="#eat">Food &amp; Wine</a><a href="#wlk">Walks &amp; Rides</a><a href="#kid">Grandkids</a><a href="#mkt">Markets</a><a href="#day">Day Trips</a><a href="#cal">Calendar</a></nav>
+  </div>
+</header>
+
+<div class="filterbar" id="filterbar" hidden>
+  <div class="wrap">
+    <span class="flabel">Filter</span>
+    <button class="chip on" data-f="all">Everything</button>
+    <button class="chip" data-f="free">Free</button>
+    <button class="chip" data-f="cheap">Under $20</button>
+    <button class="chip" data-f="close">20 min from home</button>
+    <button class="chip" data-f="kids">With the grandkids</button>
+    <button class="chip" data-f="rain">Rainy day</button>
+    <span class="fcount" id="fcount"></span>
+  </div>
+</div>
+
+<main>
+<section class="guidesec" id="home" data-guide>
+  <section class="hero">
+    <div class="wrap">
+      <div class="herogrid">
+        <div>
+          <p class="eyebrow">Built for two people · Biltmore Forest, North Carolina</p>
+          <h1>Carl &amp; Stuart in Asheville</h1>
+          <p>You already live in the best town in the mountains. This is the page for the question "what should we actually do this week": the music worth leaving the house for, the lecture halls that feel like Chautauqua, the new tables and the white wine, the flat rides and real walks, and what to do when the grandkids land on you. The calendar rebuilds itself every time you open the page.</p>
+          <p class="nowline" id="nowline"></p>
+        </div>
+        <figure class="heroshot">
+          <img src="carl-stuart.jpg?v=2" alt="Carl and Stuart at a waterfront dinner table at sunset, a glass of white wine on the table">
+          <figcaption>The committee of two, at work.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wave"></div>
+  </section>
+
+  <div class="wrap">
+    <section class="section" id="home-start">
+      <p class="kicker">Start here</p>
+      <h2><span class="ic">🧭</span> Pick a lane</h2>
+      <p class="lede">Every page filters by price, distance from Biltmore Forest, grandkid-friendliness, and whether it works in the rain. If you only look at one thing, look at <a href="#cal-week">This Week on the Calendar tab</a>: it reads today's date and rebuilds itself.</p>
+
+      <div class="pickgrid">
+        <a class="pick" href="#mus"><span class="pic">🎸</span><span class="plabel">Music</span><span class="small">Where Springsteen-and-Etheridge tastes actually get fed here: the new Hellbender, the Grey Eagle, Cherokee, Greenville, and the free Saturday stuff.</span><span class="parrow">Open →</span></a>
+        <a class="pick" href="#ide"><span class="pic">🎓</span><span class="plabel">Talks &amp; Ideas</span><span class="small">OLLI, the World Affairs Council, Malaprop's, star gazes: the year-round Chautauqua that runs fifteen minutes from your driveway.</span><span class="parrow">Open →</span></a>
+        <a class="pick" href="#stg"><span class="pic">🎭</span><span class="plabel">Screen &amp; Stage</span><span class="small">Fine Arts Theatre, five stages worth subscribing to, free outdoor Shakespeare, and the Barter as an overnight.</span><span class="parrow">Open →</span></a>
+        <a class="pick" href="#eat"><span class="pic">🍷</span><span class="plabel">Food &amp; Wine</span><span class="small">The 2025-26 openings, the comeback stories, the hidden rooms in small towns, and where the Grüner Veltliner is.</span><span class="parrow">Open →</span></a>
+      </div>
+      <div class="pickgrid" style="margin-top:16px">
+        <a class="pick" href="#wlk"><span class="pic">🥾</span><span class="plabel">Walks &amp; Rides</span><span class="small">Real walks with scenery, Monhegan-grade views an hour out, and the flat rail-trail rides built for people who are not training for anything.</span><span class="parrow">Open →</span></a>
+        <a class="pick" href="#kid"><span class="pic">🧒</span><span class="plabel">Grandkids</span><span class="small">Toddler through twelve, indoors and out, each rated by how much grandparent energy it actually costs.</span><span class="parrow">Open →</span></a>
+        <a class="pick" href="#mkt"><span class="pic">🧺</span><span class="plabel">Markets</span><span class="small">The full weekly farmers market grid, the 1924 Curb Market, and the antique barns on your side of town.</span><span class="parrow">Open →</span></a>
+        <a class="pick" href="#day"><span class="pic">🚗</span><span class="plabel">Day Trips</span><span class="small">Marshall, Hot Springs, Penland, Saluda, Cherokee: the off-path towns, with the recovery status nobody prints on the brochures.</span><span class="parrow">Open →</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="home-rings">
+      <p class="kicker">How this is organized</p>
+      <h2><span class="ic">🎯</span> Four rings out from the Forest</h2>
+      <p class="lede">Everything in this guide carries a drive-time tag. Times are honest estimates from Biltmore Forest, not optimistic ones.</p>
+      <div class="rings">
+        <div class="ring"><p class="rt">Ring 1 · 0-20 min</p><p>Biltmore Village, downtown, South Asheville, the Estate next door, Lake Julian, the Arboretum, Fletcher.</p></div>
+        <div class="ring r2"><p class="rt">Ring 2 · 20-45 min</p><p>Hendersonville and Flat Rock, Weaverville, Black Mountain, Marshall, Saluda, Mills River wine country.</p></div>
+        <div class="ring r3"><p class="rt">Ring 3 · 45-90 min</p><p>Brevard, Hot Springs, Waynesville, Burnsville and Penland, Cherokee, Chimney Rock, Greenville SC.</p></div>
+        <div class="ring r4"><p class="rt">Ring 4 · Worth the trip</p><p>Abingdon and the Barter Theatre, Little Switzerland, Cataloochee elk, Bryson City trains. Overnight territory.</p></div>
+      </div>
+      <div class="callout"><strong>The post-Helene rule of thumb:</strong> anything on a riverbank got hit in September 2024 and may still be mid-rebuild, and old maps lie about greenways. Every entry here carries its August 2026 status, and spending money in Marshall, Hot Springs, or Chimney Rock is recovery support with lunch included.</div>
+    </section>
+
+    <section class="section" id="home-playbooks">
+      <p class="kicker">Ready-made plans</p>
+      <h2><span class="ic">📋</span> Six days you can run without planning</h2>
+      <p class="lede">Each one is sequenced and priced. Pick one, don't build one.</p>
+      <div class="playbooks">
+        <div class="playbook">
+          <p class="pbwho">Any Saturday</p>
+          <h4>The Saturday that runs itself</h4>
+          <ol>
+            <li><a href="#mkt-grid">North Asheville Tailgate Market</a> at UNCA, 8 am to noon, or the City Market downtown at 9.</li>
+            <li>Browse <a href="#ide-books">Malaprop's</a>, lunch downtown.</li>
+            <li>In summer, back downtown by 7 pm with folding chairs for <a href="#mus-free">Shindig on the Green</a>. Off season, a 4 pm film at the <a href="#stg-film">Fine Arts</a>.</li>
+          </ol>
+          <span class="pbcost">Free to cheap</span>
+        </div>
+        <div class="playbook">
+          <p class="pbwho">First Tuesday</p>
+          <h4>The foreign-policy night</h4>
+          <ol>
+            <li>Early dinner at <a href="#eat-new">The Majestic</a> on Merrimon, counter service, no lingering required.</li>
+            <li><a href="#ide-wac">World Affairs Council lecture</a>, Reuter Center at UNC Asheville, 7 to 8:30 pm.</li>
+            <li>Sept 1 is Japan and regional security; Oct 6 is U.S.-China.</li>
+          </ol>
+          <span class="pbcost">Lecture cost varies; dinner $$</span>
+        </div>
+        <div class="playbook">
+          <p class="pbwho">A weekday, with e-bikes</p>
+          <h4>The Ecusta morning</h4>
+          <ol>
+            <li>Drive 35 minutes to <a href="#wlk-ecusta">Venture Ecusta</a> in Hendersonville, rent e-bikes.</li>
+            <li>Ride the flat rail trail toward Horse Shoe, 12 miles round trip, turn around whenever.</li>
+            <li>Lunch at Ecusta Market &amp; Cafe or Trailside Brewing, both on the trail.</li>
+            <li>If it's Tuesday, Thursday, or Saturday, the 1924 <a href="#mkt-curb">Curb Market</a> is ten minutes away.</li>
+          </ol>
+          <span class="pbcost">E-bikes $63 half day</span>
+        </div>
+        <div class="playbook">
+          <p class="pbwho">Grandkids · rainy day</p>
+          <h4>The zero-stress rain plan</h4>
+          <ol>
+            <li>Toddlers: <a href="#kid-indoor">Sunny Day Play Space</a>, ten minutes, built for 6 and under.</li>
+            <li>Ages 3-9: <a href="#kid-indoor">AMOS science museum</a> downtown, $11.50 a head.</li>
+            <li>Ages 7-12: the <a href="#kid-indoor">Pinball Museum</a>, all machines on free play.</li>
+            <li>Finish with a $3 second-run movie and pizza at Asheville Pizza &amp; Brewing.</li>
+          </ol>
+          <span class="pbcost">Under $20 per kid</span>
+        </div>
+        <div class="playbook">
+          <p class="pbwho">A pass-holder day</p>
+          <h4>The Biltmore day you already paid for</h4>
+          <ol>
+            <li>Morning walk on the <a href="#wlk-biltmore">Lagoon Trail</a>, 3 flat paved miles, the best view of the house.</li>
+            <li>Lunch at Antler Hill Village.</li>
+            <li>Complimentary wine tasting at the <a href="#eat-wineries">Winery</a>, no reservation, whites are the strength.</li>
+            <li>With grandkids along: the Farmyard and Pisgah Playground instead.</li>
+          </ol>
+          <span class="pbcost">Free with your passes</span>
+        </div>
+        <div class="playbook">
+          <p class="pbwho">A recovery-support day</p>
+          <h4>The Marshall day</h4>
+          <ol>
+            <li>Drive 35 minutes north along the French Broad.</li>
+            <li>Lunch at <a href="#day-marshall">Zadie's at the Old Marshall Jail</a>, Wed-Sun, patio on the river.</li>
+            <li>Walk Main Street: about half the town is back and glad to see you. Mad Co. Brew House for a beer.</li>
+            <li>Option: continue 25 minutes to Hot Springs and book a creekside soaking tub.</li>
+          </ol>
+          <span class="pbcost">Lunch + whatever you buy</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="guidesec" id="mus" data-guide hidden>
+  <div class="wrap">
+    <div class="guidehead">
+      <p class="kicker">Guide</p>
+      <h2 class="guidetitle" style="font-family:var(--serif);color:var(--navy)">🎸 Music</h2>
+      <p class="homeintro">The scene changed shape after Helene: Salvage Station is gone, the Thomas Wolfe is mostly dark pending a $40 million renovation, and the big news is Hellbender, the Orange Peel's new 6,000-capacity outdoor venue ten minutes from your house. Meanwhile the rooms that actually book your era are Harrah's Cherokee (seated, an hour west) and the Peace Center in Greenville (seated, 75 minutes south).</p>
+    </div>
+
+    <section class="section" id="mus-dated">
+      <p class="kicker">Circle these</p>
+      <h2><span class="ic">📅</span> Dated shows that fit, fall 2026 into spring 2027</h2>
+      <p class="lede">Every one of these matches at least one of your tastes. The full rolling list also feeds the <a href="#cal-week">This Week</a> view.</p>
+      <div class="callout"><strong>The one to buy first: Melissa Etheridge, Friday September 4</strong>, at Harrah's Cherokee Resort Event Center, about an hour away, fully seated, tickets from about $78 on <a href="https://www.ticketmaster.com/harrahs-cherokee-resort-event-center-tickets-cherokee/venue/369617">Ticketmaster</a>. Sources disagree on the start time (7 vs 9 pm), so check when buying.</div>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Date</th><th>Who</th><th>Where</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="mo">Fri Aug 14</td><td>Abacab: Genesis, Collins &amp; Gabriel tribute</td><td><a href="https://theorangepeel.net/events/">Orange Peel</a></td><td>Heritage-rock tribute night</td></tr>
+          <tr><td class="mo">Aug 21-22</td><td>The Wood Brothers</td><td><a href="https://theorangepeel.net/events/">Orange Peel</a></td><td>Roots two-night stand</td></tr>
+          <tr><td class="mo">Fri Aug 28</td><td>Gregory Alan Isakov</td><td><a href="https://theorangepeel.net/events/">Hellbender</a></td><td>Songwriter folk outdoors; buy reserved seats, not lawn</td></tr>
+          <tr><td class="mo">Fri Sep 4</td><td><strong>Melissa Etheridge</strong></td><td><a href="https://www.caesars.com/harrahs-cherokee/shows">Harrah's Cherokee</a></td><td>Her artist, seated, from ~$78</td></tr>
+          <tr><td class="mo">Fri Sep 11</td><td>Steep Canyon Rangers with Sam Bush</td><td><a href="https://www.brevardmusic.org/events/">Brevard Music Center</a></td><td>Covered, reserved seats, 50 min away</td></tr>
+          <tr><td class="mo">Wed Sep 16</td><td>Ray LaMontagne</td><td><a href="https://www.peacecenter.org/events/all">Peace Center</a></td><td>Seated hall, Greenville</td></tr>
+          <tr><td class="mo">Fri Sep 18</td><td>The Milk Carton Kids</td><td><a href="https://theorangepeel.net/events/">Orange Peel</a></td><td>Close-harmony folk; ask if the show is seated</td></tr>
+          <tr><td class="mo">Sun Sep 20</td><td>ZZ Top</td><td><a href="https://www.peacecenter.org/events/all">Peace Center</a></td><td>Heritage rock, seated</td></tr>
+          <tr><td class="mo">Fri Sep 25</td><td>Gov't Mule + Ziggy Marley with Yola</td><td><a href="https://theorangepeel.net/events/">Hellbender</a></td><td>Warren Haynes, Allman lineage</td></tr>
+          <tr><td class="mo">Sat Sep 26</td><td>Houndmouth, Molly Tuttle, Daniel Donato</td><td><a href="https://theorangepeel.net/events/">Hellbender</a></td><td>Americana triple bill</td></tr>
+          <tr><td class="mo">Sat Oct 10</td><td>Bright Eyes</td><td><a href="https://theorangepeel.net/events/">Orange Peel</a></td><td>Songwriter rock</td></tr>
+          <tr><td class="mo">Thu Oct 15</td><td>Allison Russell</td><td><a href="https://theorangepeel.net/events/">Orange Peel</a></td><td>Roots, multiple Grammys</td></tr>
+          <tr><td class="mo">Fri Oct 23</td><td>Collective Soul</td><td><a href="https://www.caesars.com/harrahs-cherokee/shows">Harrah's Cherokee</a></td><td>Seated</td></tr>
+          <tr><td class="mo">Fri Oct 30</td><td><strong>Indigo Girls</strong> with Linda Perry</td><td><a href="https://www.peacecenter.org/events/all">Peace Center</a></td><td>The closest Indigo Girls date this tour</td></tr>
+          <tr><td class="mo">Wed Nov 4</td><td>Hayes Carll</td><td><a href="https://www.thegreyeagle.com">Grey Eagle</a></td><td>Texas songwriter, small room</td></tr>
+          <tr><td class="mo">Thu Nov 5</td><td>Blackberry Smoke</td><td><a href="https://www.peacecenter.org/events/all">Peace Center</a></td><td>Southern rock, 25th anniversary</td></tr>
+          <tr><td class="mo">Sun Nov 8</td><td>Keb' Mo'</td><td><a href="https://www.peacecenter.org/events/all">Peace Center</a></td><td>Blues, seated</td></tr>
+          <tr><td class="mo">Fall TBC</td><td>Stray Cats · Travis Tritt · Trace Adkins · Chris Young Christmas</td><td><a href="https://www.caesars.com/harrahs-cherokee/shows">Harrah's Cherokee</a></td><td>Announced; dates post on Ticketmaster</td></tr>
+          <tr><td class="mo">Fri Mar 19</td><td>Herb Alpert &amp; The Tijuana Brass</td><td><a href="https://www.peacecenter.org/events/all">Peace Center</a></td><td>2027</td></tr>
+          <tr><td class="mo">Mon Mar 22</td><td>Kenny Wayne Shepherd</td><td><a href="https://www.peacecenter.org/events/all">Peace Center</a></td><td>Blues rock, 2027</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="vnote">All dates verified against venue or promoter pages on August 12, 2026, except the Cherokee "fall TBC" rows, where the venue names the shows but the dates live on Ticketmaster.</p>
+
+      <h3>The specific names, honestly</h3>
+      <p>Springsteen's 2026 tour ended May 30 with no new North American dates announced; watch <a href="https://brucespringsteen.net">brucespringsteen.net</a>. Wynonna releases <em>The Hard Truth</em> October 2 and tours Oct 8 to Nov 21, but the nearest stops are North Charleston Nov 7 and Roanoke Rapids Nov 13, both far; Bristol VA is the one to watch, roughly 2 hours. Bonnie Raitt's fall leg stays out west. Lyle Lovett and John Hiatt toured together last winter, Northeast only, and Lovett has Peace Center history, so a return there is likely. Mavis Staples just played Hellbender's opening night on August 1, which tells you which way that venue leans.</p>
+    </section>
+
+    <section class="section" id="mus-venues">
+      <p class="kicker">The rooms</p>
+      <h2><span class="ic">🏟️</span> Venues, ranked by comfort</h2>
+      <p class="lede">Written for people who prefer an actual seat and a short walk from the car.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Hellbender by The Orange Peel · NEW 2026</h4>
+          <p class="where">151 Thompson St, 10 min · <a href="https://www.jambase.com/venue/hellbender-by-the-orange-peel">hellbenderavl via JamBase</a></p>
+          <p>The post-Helene headline: a 6,000-capacity outdoor venue on the Swannanoa corridor that opened August 1, 2026 with Rhiannon Giddens, Mavis Staples, and Mary Chapin Carpenter, which is precisely your demographic's bill. Limited season through October, full seasons from spring 2027. Buy the premium or standard <em>seats</em>; the lawn is for the twenty-somethings. Parking logistics are brand new, so check the site before the first visit.</p>
+          <div class="meta"><span class="tag close">10 min</span><span class="tag season">Apr-Oct</span></div>
+        </div>
+        <div class="card">
+          <h4>Harrah's Cherokee Resort Event Center</h4>
+          <p class="where">777 Casino Dr, Cherokee · ~1 hr · <a href="https://www.caesars.com/harrahs-cherokee/shows">caesars.com</a></p>
+          <p>The most comfortable big-act room in the region: about 3,000 real seats, free parking garages, elevators. It books your era on purpose: Etheridge, Collective Soul, Stray Cats, Travis Tritt this fall alone. Make it a dinner-and-show night.</p>
+          <div class="meta"><span class="tag mod">Tickets $50-150</span></div>
+        </div>
+        <div class="card">
+          <h4>Peace Center, Greenville SC</h4>
+          <p class="where">300 S Main St, Greenville · ~1 hr 15 · 864-467-3000 · <a href="https://www.peacecenter.org">peacecenter.org</a></p>
+          <p>The richest boomer calendar within 90 minutes: LaMontagne, ZZ Top, Indigo Girls, Keb' Mo', Herb Alpert this season. 2,100 seats, garage with a covered walkway, and Falls Park two blocks away makes it a full day out.</p>
+          <div class="meta"><span class="tag mod">Tickets $40-120</span></div>
+        </div>
+        <div class="card">
+          <h4>The Grey Eagle</h4>
+          <p class="where">185 Clingman Ave · 12 min · <a href="https://www.thegreyeagle.com">thegreyeagle.com</a></p>
+          <p>The Americana and roots room: folk, blues, bluegrass, songwriters. Small; arrive early for the limited tables and chairs, and some shows are explicitly seated. Free patio sets several evenings a week, and The Moth's StorySLAM lands here monthly. Small free lot, short flat walk.</p>
+          <div class="meta"><span class="tag cheap">Many shows under $30</span><span class="tag free">Free patio sets</span></div>
+        </div>
+        <div class="card">
+          <h4>The Orange Peel</h4>
+          <p class="where">101 Biltmore Ave · 10 min · <a href="https://theorangepeel.net">theorangepeel.net</a></p>
+          <p>The flagship club, 1,000-plus capacity, still the best national-act booking in town. The catch for you: mostly standing general admission with a few wall benches. Call and ask whether a given show is seated; the songwriter bills often are.</p>
+          <div class="meta"><span class="tag close">Downtown</span></div>
+        </div>
+        <div class="card">
+          <h4>Wortham Center for the Performing Arts</h4>
+          <p class="where">18 Biltmore Ave · 10 min · 828-257-4530 · <a href="https://www.worthamarts.org">worthamarts.org</a></p>
+          <p>The most physically comfortable room downtown, 500 seats, garage across the street. The 2026-27 season includes "music legends" programming alongside dance and comedy; the public on-sale is Thursday August 20 at 10 am, so pull the season brochure this week.</p>
+          <div class="meta"><span class="tag rain">Indoors</span><span class="tag date">On-sale Aug 20</span></div>
+        </div>
+        <div class="card">
+          <h4>Brevard Music Center</h4>
+          <p class="where">349 Andante Ln, Brevard · ~50 min · <a href="https://www.brevardmusic.org">brevardmusic.org</a></p>
+          <p>Covered open-air auditorium with reserved seats. The 90th summer festival closed August 2 with Yo-Yo Ma; one big fall date remains (Steep Canyon Rangers with Sam Bush, Sept 11), and the 2027 season goes on sale in winter. Jason Isbell played this year's Presents series, which is the taste level to expect.</p>
+          <div class="meta"><span class="tag season">Summers + one-offs</span></div>
+        </div>
+        <div class="card">
+          <h4>The Omni Grove Park Inn</h4>
+          <p class="where">290 Macon Ave · 20 min · <a href="https://www.omnihotels.com/hotels/asheville-grove-park/dining/elaines-dueling-piano-bar">omnihotels.com</a></p>
+          <p>The armchair option: solo piano in the Great Hall most evenings around 7 to 10, fireplaces on either side, valet at the door. Elaine's Dueling Piano Bar downstairs runs Thursday through Saturday if you want the singalong version.</p>
+          <div class="meta"><span class="tag free">Piano is free</span><span class="tag rain">Indoors</span></div>
+        </div>
+      </div>
+      <div class="callout"><strong>Gone or dark, so you stop wondering:</strong> Salvage Station was destroyed by Helene and its comeback site burned in April 2026; Citizen Vinyl's public side closed April 2025; Isis Music Hall has been closed since 2022; Rabbit Rabbit is now Asheville Yards Amphitheater and books younger; the Thomas Wolfe waits on its renovation. The Asheville Music Hall and Eulogy book late-night and loud; skip unless a specific act demands it.</div>
+    </section>
+
+    <section class="section" id="mus-free">
+      <p class="kicker">Free and recurring</p>
+      <h2><span class="ic">🪕</span> The free stuff locals actually use</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Shindig on the Green · two Saturdays left this season</h4>
+          <p class="where">Pack Square Park, downtown · <a href="https://folkheritage.org/asheville-events/shindig-on-the-green/">folkheritage.org</a></p>
+          <p>The 60th season. Old-time and bluegrass with clogging teams, Saturdays 7 to 10 pm, "along about sundown." Remaining 2026 dates: August 15, 22, and 29. Bring folding chairs; street parking is free after 6 and the Charlotte Street deck is across from the park. Arrive late, leave early, nobody minds.</p>
+          <div class="meta"><span class="tag free">Free</span><span class="tag kids">Grandkid-proof</span><span class="tag season">Jul-Aug</span></div>
+        </div>
+        <div class="card">
+          <h4>Downtown After 5</h4>
+          <p class="where">Pack Square Park · <a href="https://www.exploreasheville.com">exploreasheville.com</a></p>
+          <p>Free street-party concerts, third Fridays April through September, 5 to 9 pm. August 21 is New Orleans Night with J &amp; The Causeways. A September 18 date fits the pattern but was not yet posted when checked (unverified).</p>
+          <div class="meta"><span class="tag free">Free</span><span class="tag season">Apr-Sep</span></div>
+        </div>
+        <div class="card">
+          <h4>Biltmore Bandstand, Antler Hill Village</h4>
+          <p class="where">On the Estate · <a href="https://www.biltmore.com/event/live-music-at-the-bandstand/">biltmore.com</a></p>
+          <p>Free with your passes: live Americana, bluegrass, and 60s-70s bands at the bandstand, Fridays, Saturdays, and select Sundays through October 31. The lowest-effort live music available to you, with wine a hundred yards away.</p>
+          <div class="meta"><span class="tag free">Free with pass</span><span class="tag close">Next door</span><span class="tag season">Apr-Oct</span></div>
+        </div>
+        <div class="card">
+          <h4>Sierra Nevada amphitheater lawn</h4>
+          <p class="where">100 Sierra Nevada Way, Mills River · 25 min · <a href="https://sierranevada.com/visit/mills-river/amphitheater">sierranevada.com</a></p>
+          <p>Free regional acts on the lawn every Saturday and Sunday, food and beer on site, bring chairs. Pairs with the Fletcher and Mills River wineries for a full afternoon. The 100th Mountain Dance and Folk Festival lands next summer (late July 2027) and will be a landmark; the 99th just wrapped.</p>
+          <div class="meta"><span class="tag free">Free</span><span class="tag kids">Kids run the lawn</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mus-symph">
+      <p class="kicker">Orchestra</p>
+      <h2><span class="ic">🎻</span> Asheville Symphony 2026-27</h2>
+      <p class="lede">Season on sale at <a href="https://ashevillesymphony.org/concerts/">ashevillesymphony.org</a>. One caution: with the Thomas Wolfe in renovation limbo the hall varies by concert, so confirm the venue on each ticket page.</p>
+      <ul class="clean">
+        <li><strong>Sun Sept 6, 7 pm</strong> · Symphony in the Park, free and outdoors: the easy first date of the season.</li>
+        <li><strong>Sat Dec 19</strong> · Handel's Messiah.</li>
+        <li><strong>Sat Jan 30</strong> · Carmina Burana with immersive projection art.</li>
+        <li><strong>Thu Apr 22</strong> · An Evening with Kelli O'Hara: Broadway repertoire, the closest thing to a pops blockbuster this season.</li>
+        <li>Also: seven Masterworks Saturdays, a centennial organ-symphony night at First Baptist (date TBC), and the U.S. premiere of a Concerto for Minimoog with the Moogseum, a very Asheville evening. The ALT ASO series puts small ensembles in breweries, casual and cheap.</li>
+      </ul>
+    </section>
+    <p class="backtop"><a href="#home">← Back to Start</a></p>
+  </div>
+</section>
+<section class="guidesec" id="ide" data-guide hidden>
+  <div class="wrap">
+    <div class="guidehead">
+      <p class="kicker">Guide</p>
+      <h2 class="guidetitle" style="font-family:var(--serif);color:var(--navy)">🎓 Talks &amp; Ideas</h2>
+      <p class="homeintro">You are at Chautauqua right now for exactly this, and the honest news is that Asheville runs a year-round version of it fifteen minutes from your driveway. The anchor is OLLI at UNC Asheville; the World Affairs Council meets in the same building; and Malaprop's, the Art Museum, the libraries, and an astronomy club fill in the weeknights.</p>
+    </div>
+
+    <section class="section" id="ide-olli">
+      <p class="kicker">The anchor</p>
+      <h2><span class="ic">🏛️</span> OLLI at UNC Asheville · act this week</h2>
+      <div class="callout"><strong>Time-sensitive: fall lottery registration closes Sunday August 17.</strong> Request up to 6 courses and get registered for up to 3. Open registration for whatever remains starts August 31, with adds through the first week of classes. Register at <a href="https://www.campusce.net/olliasheville/">campusce.net/olliasheville</a>.</div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>What it is</h4>
+          <p class="where">Reuter Center, 1 University Heights · 828-251-6140 · <a href="https://www.unca.edu/olliasheville/">unca.edu/olliasheville</a></p>
+          <p>The Osher Lifelong Learning Institute, home of the College for Seniors: a member-run learning community for adults 50-plus with its own building on the UNC Asheville campus. Term-based daytime courses in history, politics, religion, literature, science, and the arts, plus Fab Fridays and shared-interest groups. It is the closest thing in western North Carolina to a year-round Chautauqua.</p>
+          <div class="meta"><span class="tag close">15 min</span><span class="tag rain">Indoors</span></div>
+        </div>
+        <div class="card">
+          <h4>Fall 2026 numbers</h4>
+          <p class="where">Term: September 21 to November 13</p>
+          <dl class="facts">
+            <dt>Annual membership</dt><dd>$75 for the 2026-27 year (August through July)</dd>
+            <dt>Fall tuition</dt><dd>$115 flat, covering the term's courses</dd>
+            <dt>Catalog</dt><dd>Posted as a flip book on the OLLI site now</dd>
+            <dt>Contact</dt><dd>OLLI@unca.edu; director Catherine Frank, 828-251-6188</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ide-wac">
+      <p class="kicker">Foreign policy</p>
+      <h2><span class="ic">🌍</span> World Affairs Council of WNC</h2>
+      <div class="card">
+        <h4>First Tuesdays, 7 to 8:30 pm, Reuter Center (with a Zoom option)</h4>
+        <p class="where"><a href="https://www.wac-wnc.org/">wac-wnc.org</a> · 952-239-8219</p>
+        <p>Nonpartisan, founded 1988, about 300 member families, and it meets in OLLI's building. The fall 2026 lineup is confirmed: <strong>Sept 1</strong>, Margot Carrington (U.S. Foreign Service, retired) on Japan and regional security; <strong>Oct 6</strong>, Dr. Katherine Kaup of Furman on U.S.-China relations; <strong>Nov 10</strong>, Bernard Jacques on international intellectual property; <strong>Dec 1</strong>, Ambassador Barbara Stephenson on the U.S.-U.K. relationship. Membership pricing is on the site's join page. The council has historically run the Great Decisions discussion series each winter (unverified for 2027).</p>
+        <div class="meta"><span class="tag close">15 min</span><span class="tag date">First Tuesdays</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="ide-books">
+      <p class="kicker">Weeknights</p>
+      <h2><span class="ic">📚</span> Author events, museums, libraries</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Malaprop's Bookstore/Cafe</h4>
+          <p class="where">55 Haywood St, downtown · <a href="https://malaprops.com/events">malaprops.com/events</a></p>
+          <p>The anchor literary venue since 1982. Author events several times a week, most often 6 pm weeknights, nearly all free with registration, and the calendar runs densest in fall. The single best default answer to "what's on tonight."</p>
+          <div class="meta"><span class="tag free">Free</span><span class="tag rain">Indoors</span></div>
+        </div>
+        <div class="card">
+          <h4>Asheville Art Museum</h4>
+          <p class="where">2 S Pack Square · 828-253-3227 · <a href="https://www.ashevilleart.org">ashevilleart.org</a></p>
+          <p>Curator talks, Slow Art tours, panels, and film screenings on a rolling calendar. Admission $20, seniors $15; a membership pays off fast if you go monthly, and a county library ZOOM pass gets you in free every 30 days.</p>
+          <div class="meta"><span class="tag rain">Indoors</span><span class="tag cheap">Free with ZOOM pass</span></div>
+        </div>
+        <div class="card">
+          <h4>Black Mountain College Museum + Arts Center</h4>
+          <p class="where">120 College St, Pack Square · 828-350-8484 · <a href="https://www.blackmountaincollege.org/events/">blackmountaincollege.org</a></p>
+          <p>Exhibitions and talks on the Black Mountain College legacy: Cage, Cunningham, Asawa, Fuller, Rauschenberg. Twentieth-century intellectual history within walking distance of lunch.</p>
+          <div class="meta"><span class="tag rain">Indoors</span></div>
+        </div>
+        <div class="card">
+          <h4>Center for Craft</h4>
+          <p class="where">67 Broadway St · <a href="https://www.centerforcraft.org/">centerforcraft.org</a></p>
+          <p>National craft-research nonprofit with free galleries, Mon-Sat 10 to 6, plus open houses and public programs around its residencies.</p>
+          <div class="meta"><span class="tag free">Free</span><span class="tag rain">Indoors</span></div>
+        </div>
+        <div class="card">
+          <h4>Pack Memorial Library + the county system</h4>
+          <p class="where">67 Haywood St · <a href="https://buncombe.librarycalendar.com/events/list">buncombe.librarycalendar.com</a></p>
+          <p>Author events, classes, exhibits, and the Special Collections local-history archive. Note Pack is closed weekends; hours Mon-Wed 9-7, Thu-Fri 9-5. The Friends of Pack Library book sales are their own event category. The ZOOM pass (free with a library card) covers museum admissions around town.</p>
+          <div class="meta"><span class="tag free">Free</span></div>
+        </div>
+        <div class="card">
+          <h4>Firestorm Books</h4>
+          <p class="where">1022 Haywood Rd, West Asheville · 828-255-8115 · <a href="https://firestorm.coop/calendar.html">firestorm.coop</a></p>
+          <p>Collectively owned bookstore and free event space; talks and discussion groups most weeks. Programming leans activist left; worth knowing going in.</p>
+          <div class="meta"><span class="tag free">Free</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ide-recurring">
+      <p class="kicker">The rhythms</p>
+      <h2><span class="ic">🔭</span> Recurring ideas nights</h2>
+      <ul class="clean">
+        <li><strong>Twice-monthly Friday nights:</strong> Astronomy Club of Asheville free public star gazes at Lookout Observatory (UNCA) and Grassland Mountain, near new and last-quarter moons. Free, registration required, go/no-go posted after 4 pm. Schedule: <a href="https://astroasheville.org/star-gazes/">astroasheville.org</a>.</li>
+        <li><strong>Monthly:</strong> The Moth StorySLAM at the Grey Eagle (dates at <a href="https://themoth.org">themoth.org</a>), and the Asheville Science Tavern's free talks by working scientists; the Tavern moved to an email list, so write jill.yager@gmail.com to be added.</li>
+        <li><strong>Annual:</strong> TEDx Asheville at the Wortham, expect spring 2027 (the 2026 edition was March 20, $69 with lunch).</li>
+        <li><strong>Campus feeds worth a bookmark:</strong> UNC Asheville's events feed (<a href="https://www.unca.edu/events-and-news/events-feed/">unca.edu</a>) and Warren Wilson's Kittredge Theatre calendar (<a href="https://events.warren-wilson.edu/">events.warren-wilson.edu</a>). Lenoir-Rhyne's 2026-27 Visiting Writers Series opens with Andrew McCarthy, but the announcement centers Hickory; call the Asheville center at 36 Montford Ave before counting on a local venue (unverified).</li>
+      </ul>
+      <div class="callout"><strong>Neighborhood note:</strong> the Cathedral of All Souls in Biltmore Village, your parish landmark, is still closed post-Helene; the $10 million restoration is projected to finish late 2026, and the congregation worships at St. George's in West Asheville meanwhile. The Collider's climate lecture series is gone; the One Haywood space is now a coworking venue. Jubilee meets lay-led at 60 State St. First Congregational Hendersonville runs an open Forum lecture-discussion series if you want the church-basement Chautauqua format itself.</div>
+    </section>
+    <p class="backtop"><a href="#home">← Back to Start</a></p>
+  </div>
+</section>
+<section class="guidesec" id="stg" data-guide hidden>
+  <div class="wrap">
+    <div class="guidehead">
+      <p class="kicker">Guide</p>
+      <h2 class="guidetitle" style="font-family:var(--serif);color:var(--navy)">🎭 Screen &amp; Stage</h2>
+      <p class="homeintro">Five stages worth knowing, an art house downtown, a $3 pizza cinema, free outdoor Shakespeare through October, and two film festivals in the next eight weeks. The Grail Moviehouse lost its River Arts District home to Helene and is rebuilding in Weaverville, not yet open.</p>
+    </div>
+
+    <section class="section" id="stg-film">
+      <p class="kicker">Movies</p>
+      <h2><span class="ic">🎬</span> Screens</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Fine Arts Theatre</h4>
+          <p class="where">36 Biltmore Ave, downtown · <a href="https://fineartstheatre.com/">fineartstheatre.com</a></p>
+          <p>The downtown art house, fully open, daily from 12:30 pm: first-run independent, foreign, and documentary. The weekday matinee here is one of the town's best quiet pleasures.</p>
+          <div class="meta"><span class="tag rain">Rainy day</span><span class="tag close">10 min</span></div>
+        </div>
+        <div class="card">
+          <h4>Asheville Pizza &amp; Brewing</h4>
+          <p class="where">675 Merrimon Ave · <a href="https://www.ashevillebrewing.com/movies/">ashevillebrewing.com</a></p>
+          <p>Still running $3 second-run movies with pizza and beer brought to your seat. The grandkid double-header: movie plus dinner for under $20 a head.</p>
+          <div class="meta"><span class="tag cheap">$3</span><span class="tag kids">Grandkids</span><span class="tag rain">Rainy day</span></div>
+        </div>
+        <div class="card">
+          <h4>Flat Rock Cinema</h4>
+          <p class="where">2700 Greenville Hwy, Flat Rock · 828-697-2463</p>
+          <p>Small bistro cinema, art house plus mainstream, 40 minutes south. Pairs with a Marked Tree Vineyard afternoon or a Playhouse evening.</p>
+          <div class="meta"><span class="tag rain">Rainy day</span></div>
+        </div>
+        <div class="card">
+          <h4>Two festivals to book</h4>
+          <p class="where">Downtown + UNCA</p>
+          <p>The <strong>Asheville Film Festival</strong> runs August 21-23 at the Masonic Temple, 80 Broadway St: short-film blocks with filmmaker Q&amp;As and a Saturday gala. The <strong>Asheville Jewish Film Festival</strong> opens Saturday October 10 at UNC Asheville: four films across a month, each with guests and a moderated conversation after, which is your Chautauqua format exactly.</p>
+          <div class="meta"><span class="tag date">Aug 21-23</span><span class="tag date">Opens Oct 10</span></div>
+        </div>
+      </div>
+      <p class="vnote">Grail Moviehouse: rebuilding at the former Balcrank building on Reems Creek Rd in Weaverville, not open yet as of August 12; watch <a href="https://www.grailmoviehouse.com/">grailmoviehouse.com</a>.</p>
+    </section>
+
+    <section class="section" id="stg-theater">
+      <p class="kicker">Stages</p>
+      <h2><span class="ic">🎟️</span> The five subscriptions worth considering</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Montford Park Players · free Shakespeare, through Oct 24</h4>
+          <p class="where">Hazel Robinson Amphitheatre, 92 Gay St · 828-254-5146 · <a href="https://montfordparkplayers.org/">montfordparkplayers.org</a></p>
+          <p>NC's longest-running Shakespeare festival, 54th season, outdoors and free (suggested donation $10-15), Fri-Sun at 7:30. Remaining 2026: The League of the Scarlet Pimpernel through Aug 29, Romeo and Juliet Sept 4-26, The Hope of Oz Oct 2-24. Bring chairs and a picnic.</p>
+          <div class="meta"><span class="tag free">Free</span><span class="tag kids">Big kids like it</span><span class="tag season">May-Oct</span></div>
+        </div>
+        <div class="card">
+          <h4>NC Stage Company</h4>
+          <p class="where">15 Stage Ln, downtown · <a href="https://www.ncstage.org/productions/">ncstage.org</a></p>
+          <p>The 127-seat professional Equity theater. This season: Jacob Marley's Christmas Carol Dec 2-20, a Jeeves comedy Feb 3-28, plus spring productions. Shows Wed-Sat 7:30, Sun 2. The intimacy is the point; there is no bad seat.</p>
+          <div class="meta"><span class="tag rain">Indoors</span></div>
+        </div>
+        <div class="card">
+          <h4>Flat Rock Playhouse</h4>
+          <p class="where">2661 Greenville Hwy, Flat Rock · 828-693-0731 · <a href="https://flatrockplayhouse.org/">flatrockplayhouse.org</a></p>
+          <p>The State Theatre of North Carolina, 40 minutes south, easy parking. Fall 2026 brings Sister Act, The Odd Couple, and the world-premiere Rumpelstiltskin, then the 10th-anniversary Flat Rock Playhouse Christmas, Nov 27 to Dec 20. Exact fall run dates weren't published when checked; the box office (Mon-Fri 10-5) has them. The Music on the Rock tribute series returns with the 2027 season, announced in January.</p>
+          <div class="meta"><span class="tag mod">~$48-70</span></div>
+        </div>
+        <div class="card">
+          <h4>Wortham Center + Asheville Community Theatre</h4>
+          <p class="where">18 Biltmore Ave · 35 E Walnut St</p>
+          <p>The Wortham's 2026-27 presenting season (September to April) spans dance, theater, comedy weekends, and music; public on-sale Thursday August 20 at 10 am at <a href="https://www.worthamarts.org/season/">worthamarts.org</a>. ACT opens its 80th Mainstage season in September; five-voucher subscriptions are on sale now at <a href="https://ashevilletheatre.org/">ashevilletheatre.org</a>.</p>
+          <div class="meta"><span class="tag date">On-sale Aug 20</span></div>
+        </div>
+        <div class="card">
+          <h4>Barter Theatre, Abingdon VA · the overnight</h4>
+          <p class="where">133 W Main St, Abingdon · ~2 hrs · <a href="https://bartertheatre.com/season-overview/">bartertheatre.com</a></p>
+          <p>The State Theatre of Virginia, repertory since 1933, which means a matinee-plus-evening double bill in one trip. Fall 2026: Come From Away Aug 26 to Nov 1, Dracula and Kings Mountain from mid-September, Elf from Nov 14. Pair with the reopened lower 17 miles of the Virginia Creeper Trail; the full trail reopens March 31, 2027.</p>
+          <div class="meta"><span class="tag mod">Overnight territory</span></div>
+        </div>
+        <div class="card">
+          <h4>Also on the map</h4>
+          <p class="where">Hendersonville + Brevard</p>
+          <p>Hendersonville Theatre (229 S Washington St, community stage since 1966, 828-692-1082) and the Porter Center at Brevard College (700-seat hall hosting the Brevard Philharmonic and an artist series; 2026-27 lineup not yet posted). The Magnetic Theatre in the RAD appears to have closed; its old domain now points to a successor company called Phantom Lamp.</p>
+        </div>
+      </div>
+    </section>
+    <p class="backtop"><a href="#home">← Back to Start</a></p>
+  </div>
+</section>
+<section class="guidesec" id="eat" data-guide hidden>
+  <div class="wrap">
+    <div class="guidehead">
+      <p class="kicker">Guide</p>
+      <h2 class="guidetitle" style="font-family:var(--serif);color:var(--navy)">🍷 Food &amp; Wine</h2>
+      <p class="homeintro">You know the famous rooms, so this page is the other three lists: what opened in 2025-26, what came back after the storm, the small rooms in small towns, and where western North Carolina's surprisingly good dry whites actually live. The region's quiet specialty is Grüner Veltliner, which is a sentence nobody expected to write about the Blue Ridge.</p>
+    </div>
+
+    <section class="section" id="eat-new">
+      <p class="kicker">New since 2025</p>
+      <h2><span class="ic">✨</span> The openings worth a reservation</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Gemelli · the one five minutes from home</h4>
+          <p class="where">28 Hendersonville Rd, Biltmore Village · <a href="https://wlos.com/news/local/gemelli-asheville-restaurant-grand-opening-biltmore-village-new-location-italian-american-cuisine-chef-anthony-cerrato-strada-italiano">opening story</a></p>
+          <p>Chef Anthony Cerrato (Strada Italiano) opened this Italian-American room April 17, 2026 in a restored historic Village building, with house-made pasta and its own street-front gelateria. The most relevant 2026 opening for you by distance alone. How they take reservations is unconfirmed; call or walk past.</p>
+          <div class="meta"><span class="tag close">5 min</span></div>
+        </div>
+        <div class="card">
+          <h4>Xico Cocina de Fuego</h4>
+          <p class="where">175 Biltmore Ave, South Slope · 828-412-5180 · <a href="https://www.xicoasheville.com/">xicoasheville.com</a></p>
+          <p>Wood-fired upscale Mexican from Scott Linquist (co-founder of Miami's COYO Taco), opened November 2025: a Josper charcoal oven and a grill that runs to 1,000 degrees. Dinner Wed-Mon from 4:30, weekend brunch 10-2. Book on the site.</p>
+          <div class="meta"><span class="tag close">10 min</span><span class="tag mod">$$$</span></div>
+        </div>
+        <div class="card">
+          <h4>The Majestic</h4>
+          <p class="where">319 Merrimon Ave, North Asheville</p>
+          <p>Chinese American from the Scheffer Group (Jettie Rae's, Gan Shan, the Vinnie's pair), opened May 2025. Counter service keeps it casual and the room manageable, which makes it the right pre-lecture dinner before an OLLI or World Affairs night.</p>
+          <div class="meta"><span class="tag cheap">$$</span></div>
+        </div>
+        <div class="card">
+          <h4>Hearth and Herron · Hendersonville</h4>
+          <p class="where">Downtown Hendersonville, in the former Pure Oil station</p>
+          <p>Chefs Bradley and Marisa Herron opened this globally inspired wood-fired spot in July 2025 in the building locals knew as the Chicken Shack. The anchor dinner for any Hendersonville or Flat Rock day. Exact address and phone unconfirmed; it is on the main downtown grid.</p>
+          <div class="meta"><span class="tag mod">$$$ · 30 min</span></div>
+        </div>
+        <div class="card">
+          <h4>Quick hits downtown and west</h4>
+          <p class="where">Various</p>
+          <p>JAZMIN (22 College St, pan-Asian: Tom Yum, roti canai). Birdie's Pizza (27 Biltmore Ave, NY and Sicilian squares, good casual lunch). Fitz and the Wolfe (the old Isa's Bistro corner at Battery Park, May 2025, one of downtown's more conversation-friendly rooms historically). Zen Sushi inside the S&amp;W food hall (56 Patton Ave), the low-commitment lunch stop. In West Asheville: Hail Mary in the old Tastee Diner, and Thunder Burgerz for a 1950s-diner grandkid dinner.</p>
+        </div>
+        <div class="card">
+          <h4>Watch list, late 2026</h4>
+          <p class="where">Announced, not open</p>
+          <p>Slava Cafe (Ukrainian bakery-cafe: pierogis, honey cake), piebird (comfort food and dessert pies), and Village Wayside relocating to the Grove Park neighborhood. The single best page to re-check monthly is AVLtoday's <a href="https://avltoday.6amcity.com/city-guide/play/new-coming-soon-restaurants-asheville-nc">restaurant roundup</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="eat-comeback">
+      <p class="kicker">The storm ledger</p>
+      <h2><span class="ic">🔄</span> Comebacks and losses</h2>
+      <p class="lede">Worth knowing both halves so you neither mourn a place that's back nor drive to one that's gone.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Back and worth celebrating</h4>
+          <p><strong>The Corner Kitchen</strong> (Biltmore Village) took water to the ceiling, gutted the 130-year-old building, reopened August 11, 2025, and won the SBA's 2026 Phoenix Award for it; all meals are back. <strong>The Bull and Beggar</strong> (37 Paynes Way) reopened January 31, 2025: oysters, steak frites, the 34-ounce ribeye, and the best-looking room in the River Arts District for a long dinner. Also back: Marquee, Baba Nahm, Chorizo, and the Red Stag Grill at the Grand Bohemian, which is the clubby, quiet, easy option when you have older guests.</p>
+        </div>
+        <div class="card">
+          <h4>Gone, so you stop recommending them</h4>
+          <p>Vivian closed permanently (chef Josiah McGaughey was a 2023 Beard nominee; Helene ended it). Bottle Riot poured its last November 22, 2024. plēb urban winery was washed off its foundation and remains closed. The Waterbird on Charlotte Street closed too. Rhubarb ended its 2013-2024 run, though John Fleer's The Rhu bakery-cafe carries on with two young chefs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="eat-gems">
+      <p class="kicker">Hidden rooms</p>
+      <h2><span class="ic">🗺️</span> Worth the drive</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Glass Onion · Weaverville</h4>
+          <p class="where">18 N Main St · <a href="https://glassonionweaverville.com/">glassonionweaverville.com</a></p>
+          <p>Italian-leaning fine dining in a small storefront, quiet enough to talk, on OpenTable. Dinner Wed-Mon from 4:30 (last seating 8 or 8:30), Sunday brunch 10-2:30, closed Tuesday. The out-of-town-guest dinner that feels like a discovery.</p>
+          <div class="meta"><span class="tag mod">$$$ · 20 min</span></div>
+        </div>
+        <div class="card">
+          <h4>The Purple Onion · Saluda</h4>
+          <p class="where">16 E Main St, Saluda · 828-749-1179 · <a href="https://purpleonionsaluda.com/">purpleonionsaluda.com</a></p>
+          <p>Mediterranean-inspired, local trout, wood-fired pizzas, live music Thursday and Saturday nights. Lunch 11-3, dinner from 5, closed Tuesday. Forty pretty minutes away; pair with Pearson's Falls now that it has reopened.</p>
+          <div class="meta"><span class="tag mod">$$ · 40 min</span></div>
+        </div>
+        <div class="card">
+          <h4>Hell or High Water · Black Mountain</h4>
+          <p class="where">128 Broadway, in the historic Ice House · <a href="https://www.opentable.com/r/hell-or-high-water-black-mountain">OpenTable</a></p>
+          <p>Born as a defiant pop-up weeks after Helene, now the Foothills butcher-shop team's permanent restaurant: seasonal small plates, good cocktails, rooftop patio. The name is the whole story.</p>
+          <div class="meta"><span class="tag mod">$$ · 20 min</span></div>
+        </div>
+        <div class="card">
+          <h4>Tryon's strange little food street</h4>
+          <p class="where">Trade St, Tryon · ~50 min</p>
+          <p>A two-block downtown with more good food than it has any right to: Newman's (fine dining, praised tenderloin and duck), Soulisa's Thai, La Guinguette (French), Carter's Tavern and Wine Cellar. All current-listing verified only, so call before driving. Star Taco in Marshall (the Star Diner team's post-Helene pivot) belongs on this list too.</p>
+          <div class="meta"><span class="tag mod">Call first</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="eat-wine">
+      <p class="kicker">White wine, city side</p>
+      <h2><span class="ic">🥂</span> Wine bars and shops</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Leo's House of Thirst · the anchor</h4>
+          <p class="where">1055 Haywood Rd, West Asheville · 828-505-8017 · <a href="https://www.leosavl.com/">leosavl.com</a></p>
+          <p>Michelin Guide listed and a 2025 Beard semifinalist for its wine program: natural wines by glass, bottle, and tap with comfort-with-finesse food. Tuesdays all tap-wine bottles run $30, half bottles $20. Resy for tables, walk-ins at the bar. Open from 4 weekdays, from noon Friday, brunch weekends.</p>
+          <div class="meta"><span class="tag mod">$$</span><span class="tag date">Tue bottle deal</span></div>
+        </div>
+        <div class="card">
+          <h4>Table Wine · your neighborhood shop</h4>
+          <p class="where">1550 Hendersonville Rd, Suite 102 · 828-505-8588 · <a href="https://tablewineasheville.com/">tablewineasheville.com</a></p>
+          <p>Ten minutes down Hendersonville Road: nearly 800 wines, average bottle about $15, four full-time wine people, and the Grape Nuts club adds discounts and members-only tastings. Mon-Fri 11-7, Sat 11-6, closed Sunday. Start here.</p>
+          <div class="meta"><span class="tag close">10 min</span></div>
+        </div>
+        <div class="card">
+          <h4>Metro Wines</h4>
+          <p class="where">169 Charlotte St · 828-575-9525 · <a href="https://metrowinesasheville.com/events">metrowinesasheville.com</a></p>
+          <p>The big shop with the active calendar: tastings, classes, wine dinners; a Great Rosé Tasting ran August 15 with free pours at the bar. Join the email list, since the recurring schedule isn't published cleanly.</p>
+        </div>
+        <div class="card">
+          <h4>Also on the shelf</h4>
+          <p class="where">Biltmore Ave + downtown</p>
+          <p>Appalachian Vintner (745 Biltmore Ave, wine and craft beer on your corridor; tasting schedule unposted, call 828-505-7500). Crocodile Wine downtown for low-intervention producers. WALLS Wine Bar inside the Windsor Hotel: small, quiet, organic and biodynamic list. Asheville Wine Market's website was unreachable when checked and its status is unclear; drive by before recommending.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="eat-wineries">
+      <p class="kicker">White wine, country side</p>
+      <h2><span class="ic">🍇</span> The winery afternoon</h2>
+      <p class="lede">Mountain altitude favors exactly what you drink. A good loop from home: Souther Williams in Fletcher, then Stone Ashe and Burntshirt above Hendersonville, home past Marked Tree in Flat Rock, with dinner at Hearth and Herron or the Purple Onion.</p>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Winery</th><th>Where / phone</th><th>Tasting</th><th>Why go</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.biltmore.com/activity/complimentary-wine-tastings/">Biltmore Winery</a></td><td>Antler Hill Village, next door</td><td>Free with your passes, daily noon-5, no reservation</td><td>Whites and sparkling are the strength of the standard flight; premium tastings book on Tock</td></tr>
+          <tr><td><a href="https://southerwilliams.com/">Souther Williams</a></td><td>655 Hoopers Creek Rd, Fletcher · 828-483-6070</td><td>Flights; Hike-and-Sip tour $50</td><td>Closest estate winery to you (~20 min): Grüner, Riesling, Vidal Blanc. Thu-Mon</td></tr>
+          <tr><td><a href="https://www.stoneashevineyards.com/">Stone Ashe</a></td><td>736 Green Mountain Rd, Hendersonville · 828-551-5643</td><td>$25, six pours</td><td>The serious one: Riesling, Fumé Blanc, Blanc de Blancs at 2,700 feet, charcuterie on site. Closed Tue-Wed</td></tr>
+          <tr><td><a href="https://burntshirtvineyards.com/tours-tastings/wine-tastings">Burntshirt</a></td><td>2695 Sugarloaf Rd, Hendersonville · 828-685-2402</td><td>$10 for five pours, glass included</td><td>Award-winning stainless Grüner Veltliner, high-elevation fruit</td></tr>
+          <tr><td><a href="https://www.markedtreevineyard.com/">Marked Tree</a></td><td>623 Deep Gap Rd, Flat Rock · 828-513-3773</td><td>Cost unposted</td><td>Chardonel and Vidal Blanc on a pretty hilltop; the sunset stop</td></tr>
+          <tr><td><a href="https://www.saintpaulfarms.com/saint-paul-mountain-vineyards">Saint Paul Mountain</a></td><td>588 Chestnut Gap Rd, Hendersonville · 828-685-4002</td><td>$15-25, daily 2 pm tour</td><td>The apple-country pioneer, no reservation needed</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="vnote">plēb urban winery remains closed post-Helene. Eda Rhyne on Fairview Rd is spirits, not wine: fine for a nightcap bottle, not a tasting afternoon.</p>
+    </section>
+
+    <section class="section" id="eat-standbys">
+      <p class="kicker">For guests</p>
+      <h2><span class="ic">🍽️</span> The standbys that still deliver</h2>
+      <p>Cúrate for Spanish tapas with an Albariño-and-sherry list built for white-wine drinkers. The Bull and Beggar for the long dinner. Corner Kitchen because the comeback story is five minutes from home. Jettie Rae's Oyster House for the raw bar that wants Muscadet. Glass Onion when you want the discovery feeling. Red Stag Grill when the guests are older and the room needs to be quiet. Chai Pani (Beard Outstanding Restaurant 2022) at lunch, when loud is fun rather than tiring; confirm the current address, it has moved once.</p>
+    </section>
+    <p class="backtop"><a href="#home">← Back to Start</a></p>
+  </div>
+</section>
+<section class="guidesec" id="wlk" data-guide hidden>
+  <div class="wrap">
+    <div class="guidehead">
+      <p class="kicker">Guide</p>
+      <h2 class="guidetitle" style="font-family:var(--serif);color:var(--navy)">🥾 Walks &amp; Rides</h2>
+      <p class="homeintro">Real walks with scenery, no summit ambitions, and bike rides flat enough that nobody needs padded shorts. One honest warning up front: any map showing a continuous French Broad riverfront greenway predates the storm. The rebuilt version is a $60 million, five-year project; ride the open pieces and expect fencing elsewhere.</p>
+    </div>
+
+    <section class="section" id="wlk-walks">
+      <p class="kicker">In and near town</p>
+      <h2><span class="ic">🌳</span> The walks</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Biltmore Estate · Lagoon and Farm trails</h4>
+          <p class="where">Next door, free with your passes · <a href="https://www.biltmore.com/things-to-do/activities/outdoors/biking-hiking/">trail map</a></p>
+          <p>The Lagoon Trail is 3 miles round trip, paved and flat, with the best water view of the house on the property (the west facade across the lagoon). The Farm Trail adds 6 miles of flat gravel along the French Broad from Antler Hill; walk any out-and-back piece. The garden paths down to the Bass Pond are lovely but the grade coming back up is real.</p>
+          <div class="meta"><span class="tag close">5 min</span><span class="tag free">With pass</span></div>
+        </div>
+        <div class="card">
+          <h4>NC Arboretum</h4>
+          <p class="where">100 Frederick Law Olmsted Way · 828-665-2492 · <a href="https://www.ncarboretum.org/plan-a-visit/">ncarboretum.org</a></p>
+          <p>The garden paths around the Baker Center and the Bonsai Garden are paved and nearly flat; Bent Creek Road toward Lake Powhatan is a wide, gently graded gravel road for a longer one. Know the new number: parking is $25 per car since March 1, 2026, with $10 off first Tuesdays, so a membership pays for itself in three or four visits. Several trails are being resurfaced this summer; ask at the gate.</p>
+          <div class="meta"><span class="tag close">15 min</span><span class="tag mod">$25/car</span></div>
+        </div>
+        <div class="card">
+          <h4>Beaver Lake Bird Sanctuary</h4>
+          <p class="where">Off Merrimon Ave, North Asheville · <a href="https://www.blueridgeaudubon.org/copy-of-beaver-lake-bird-sanctuary">blueridgeaudubon.org</a></p>
+          <p>The Audubon boardwalk is now a complete, wheelchair-accessible loop of about a third of a mile with lake overlooks, dawn to dusk, free. A flat 2-mile gravel-and-sidewalk loop circles the whole lake if you want more.</p>
+          <div class="meta"><span class="tag free">Free</span><span class="tag close">20 min</span></div>
+        </div>
+        <div class="card">
+          <h4>Botanical Gardens at Asheville + Reed Creek Greenway</h4>
+          <p class="where">151 W.T. Weaver Blvd · <a href="https://ashevillebotanicalgarden.org/planavisit/">ashevillebotanicalgarden.org</a></p>
+          <p>Ten acres of native Southern Appalachian plants beside UNCA, with a flat half-mile creekside loop. Free, donation-run, grounds sunrise to sunset. The paved Reed Creek Greenway starts from the same lot and is the reliable in-town greenway; walk it from this end, since the Weaver Park end and Glenn's Creek sections still carry storm damage.</p>
+          <div class="meta"><span class="tag free">Free</span><span class="tag kids">Toddler loop</span></div>
+        </div>
+        <div class="card">
+          <h4>Riverside Cemetery, Montford</h4>
+          <p class="where">53 Birch St · 828-259-5800 · <a href="https://www.ashevillenc.gov/locations/riverside-cemetery/">ashevillenc.gov</a></p>
+          <p>Eighty-seven landscaped acres with 3.5 miles of paved internal roads, benches, and the graves of Thomas Wolfe and O. Henry. Daily 7 to 6, free, walking-tour maps at the office on weekdays. Some areas may still be roped off for storm recovery work.</p>
+          <div class="meta"><span class="tag free">Free</span></div>
+        </div>
+        <div class="card">
+          <h4>Folk Art Center + the Mountains-to-Sea Trail</h4>
+          <p class="where">Blue Ridge Parkway MP 382 · 15-20 min</p>
+          <p>The MST crosses at the parking lot; the stretch north is a wide, wooded, easy out-and-back where a mile takes 25 minutes and you turn around whenever. Free parking, restrooms, and the Southern Highland Craft Guild galleries inside make the turnaround a browse. The downtown Urban Trail (1.7 miles, 30 bronze stations from Pack Square) is the sidewalk version for a town day.</p>
+          <div class="meta"><span class="tag free">Free</span><span class="tag rain">Galleries if it rains</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="wlk-drives">
+      <p class="kicker">Worth a short drive</p>
+      <h2><span class="ic">⛰️</span> The Monhegan-grade views</h2>
+      <p class="lede">You two like a real walk with a real payoff. These six deliver it without becoming hikes.</p>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Walk</th><th>Drive</th><th>The walk itself</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Max Patch bald</strong></td><td>~1 hr 15</td><td>1.5-mile gentle loop on a 4,629-ft grass bald, 360-degree views. The closest thing this region has to a Monhegan headland.</td><td>Open for day use; the 2021 restrictions healed it. Gravel access road is rough but passable; camping-ban renewal after 6/30/26 unverified. Ranger district: 828-689-9694</td></tr>
+          <tr><td><strong>Craggy Pinnacle</strong> (BRP MP 364)</td><td>~50 min</td><td>1.4 mi round trip, 250 ft up, a real summit dome above the rhododendron</td><td>Open (reopened 9/15/25); picnic area still closed; expect Parkway construction trucks and 35 mph zones through late 2026</td></tr>
+          <tr><td><strong>Black Balsam Knob</strong> (off MP 420)</td><td>~1 hr 5</td><td>1.4 mi round trip on the Art Loeb spur to a 6,214-ft bald; 10-15 degrees cooler than town</td><td>Open</td></tr>
+          <tr><td><strong>Graveyard Fields</strong> (MP 418.8)</td><td>~1 hr</td><td>Boardwalk descent to Second Falls, ~0.6 mi round trip with stairs</td><td>Open; small lot fills on weekends</td></tr>
+          <tr><td><strong>Hooker Falls, DuPont</strong></td><td>~50 min</td><td>0.8 mi round trip, flat riverside gravel to the falls</td><td>Open and free; lots fill by 9:30 weekends, go weekday mornings. Triple Falls adds a climb; its stairway to the rock face is still closed</td></tr>
+          <tr><td><strong>Pearson's Falls, Saluda</strong></td><td>~40 min</td><td>Quarter-mile streamside glen, gentle, the coolest low walk in August</td><td>Reopened July 24, 2026 after 20 months of restoration; reservations now required at <a href="https://www.pearsonsfalls.org">pearsonsfalls.org</a>, 828-749-3031</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Add the <strong>Carl Sandburg Home</strong> in Flat Rock, 30 minutes: grounds, trails, and the goat barn are free daily, the house tours are currently free and first-come at 11, 12, 1, 2, and 3, Wednesday through Sunday. The front walk in is 0.6 miles round trip with a moderate pull on the way up, then flat at the barn. Fall color for planning: high balds peak Oct 1-9, the mid-elevations mid-October, and town itself usually the third or fourth week of October.</p>
+    </section>
+
+    <section class="section" id="wlk-ecusta">
+      <p class="kicker">Easy rides</p>
+      <h2><span class="ic">🚲</span> Flat rides for non-cyclists</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>The Ecusta Trail · the headline</h4>
+          <p class="where">Hendersonville → Horse Shoe · <a href="https://conservingcarolina.org/ecusta/">conservingcarolina.org/ecusta</a></p>
+          <p>Six paved miles of rail trail opened July 2025, nearly dead flat the whole way: 12 miles round trip if you ride it all, with turnaround points everywhere. Rentals sit directly on the trail at Venture Ecusta (873 Lenox Park Dr, 828-450-6635; e-bikes $63 half day, regular bikes $35, helmet and lock included; Thu-Mon 10-6). One construction caution: a segment had an NCDOT-related closure and the shop limited rentals to 2-hour windows into mid-August, so call before driving down. Phase 2 to Brevard builds 2027-2029.</p>
+          <div class="meta"><span class="tag season">Call ahead this month</span><span class="tag mod">Rentals $35-63</span></div>
+        </div>
+        <div class="card">
+          <h4>Biltmore by bike</h4>
+          <p class="where">Bike Barn, Antler Hill Village · <a href="https://www.biltmore.com/activity/2-hour-bike-rental/">biltmore.com</a></p>
+          <p>With your passes this is the lowest-friction ride available: no car shuttle, no highway. Rentals $25-50 per 2 hours (passholders 10 percent off), single-speed cruisers offered specifically for the paved Lagoon Trail, and the flat gravel Farm Trail runs along the river. Everything away from the river climbs; stay low and it stays easy.</p>
+          <div class="meta"><span class="tag close">Next door</span></div>
+        </div>
+        <div class="card">
+          <h4>Oklawaha Greenway, Hendersonville</h4>
+          <p class="where">Jackson Park → Berkeley Mills Park · <a href="https://www.hendersonvillenc.gov/parks-greenspace">hendersonvillenc.gov</a></p>
+          <p>About 3.5 flat paved miles through wetlands with good birding. Hendersonville reopened it one week after Helene and it has run ever since. The quieter alternative when Ecusta is busy, or the second half of a two-ride day.</p>
+          <div class="meta"><span class="tag free">Free</span></div>
+        </div>
+        <div class="card">
+          <h4>Brevard's Estatoe Trail + the e-bike answer</h4>
+          <p class="where">Downtown Brevard → Pisgah Forest</p>
+          <p>Four paved miles from downtown toward the Davidson River, mostly flat river-valley riding; rent from Squatch Bikes downtown. Closer to home, Sky E-Bikes (220 Amboy Rd, 727-209-7230, from $59 with free delivery within 10 miles) puts you on the surviving riverfront greenway sections. Point Lookout Trail at Old Fort is paved and car-free but climbs 800 feet: e-bike or skip.</p>
+          <div class="meta"><span class="tag mod">Rentals ~$59</span></div>
+        </div>
+      </div>
+      <div class="callout tip"><strong>Parkway paperwork, once a season:</strong> the Parkway is open MP 355 to 420 around town, which covers Craggy, the Folk Art Center, Mount Pisgah, and Graveyard Fields, but with 35 mph construction zones through late 2026. High sections gate closed with ice from November on, no set calendar: check the live map at <a href="https://www.nps.gov/blri/planyourvisit/roadclosures.htm">nps.gov/blri</a> or call 828-298-0398 before any cold-season plan.</div>
+    </section>
+    <p class="backtop"><a href="#home">← Back to Start</a></p>
+  </div>
+</section>
+<section class="guidesec" id="kid" data-guide hidden>
+  <div class="wrap">
+    <div class="guidehead">
+      <p class="kicker">Guide</p>
+      <h2 class="guidetitle" style="font-family:var(--serif);color:var(--navy)">🧒 Grandkids</h2>
+      <p class="homeintro">Toddler through twelve, sorted by how much grandparent energy each outing actually costs. Two structural facts shape everything: Fun Depot closed for good in 2020, and the riverfront parks (Carrier Park above all) are still fenced and will be for years, so the old defaults are gone. The new defaults are below, and they're good.</p>
+    </div>
+
+    <section class="section" id="kid-indoor">
+      <p class="kicker">Indoors</p>
+      <h2><span class="ic">🎲</span> Rainy-day ladder, nearest first</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Sunny Day Play Space · the toddler answer</h4>
+          <p class="where">Rosscraggon Rd, south Asheville · 10 min · <a href="https://www.sunnydayplayspace.com">sunnydayplayspace.com</a></p>
+          <p>Built for ages 6 and under, ten minutes from your driveway. This is the modern replacement for the Fun Depot reflex: contained, clean, and a grandparent can sit.</p>
+          <div class="meta"><span class="tag close">10 min</span><span class="tag kids">0-6</span><span class="tag rain">Rainy day</span></div>
+        </div>
+        <div class="card">
+          <h4>Asheville Museum of Science (AMOS)</h4>
+          <p class="where">43 Patton Ave · 828-254-7162 · <a href="https://ashevillescience.org">ashevillescience.org</a></p>
+          <p>$11.50 for everyone 3 and up, 2 and under free. Mon-Sat 10-5, Sun 1-5. Dino dig pit and climbing wall for littles, STEM tables that hold a 10-year-old. One compact floor, done in 90 minutes, and Splasheville is two blocks away in summer. A library ZOOM pass gets you in free every 30 days.</p>
+          <div class="meta"><span class="tag cheap">$11.50</span><span class="tag kids">3-9</span><span class="tag rain">Rainy day</span></div>
+        </div>
+        <div class="card">
+          <h4>Asheville Pinball Museum</h4>
+          <p class="where">1 Battle Square · 828-776-5671 · <a href="https://ashevillepinball.com">ashevillepinball.com</a></p>
+          <p>$17, kids 10 and under $12, unlimited play on about 40 pinball machines plus 40 classic video games, all set to free play. Spectators free, chairs available. Closed Tuesdays; first come, first served with a call-you-back waitlist.</p>
+          <div class="meta"><span class="tag cheap">$12-17</span><span class="tag kids">7-12</span><span class="tag rain">Rainy day</span></div>
+        </div>
+        <div class="card">
+          <h4>Hands On Children's Museum</h4>
+          <p class="where">318 N Main St, Hendersonville · 828-697-8333 · <a href="https://www.handsonwnc.org">handsonwnc.org</a></p>
+          <p>Two floors of pretend-play (grocery store, costume theater, mini town), Mon-Sat 9-5, roughly $10 a person (call to confirm). The best rainy-day toddler option in the region, with coffee next door at Black Bear.</p>
+          <div class="meta"><span class="tag cheap">~$10</span><span class="tag kids">2-7</span><span class="tag rain">Rainy day</span></div>
+        </div>
+        <div class="card">
+          <h4>Story times, closest branches first</h4>
+          <p class="where">Buncombe County libraries, free · <a href="https://buncombe.librarycalendar.com">calendar</a></p>
+          <p>Oakley/South Asheville (749 Fairview Rd): Toddler Tuesdays and Baby Thursdays at 9:30. South Buncombe/Skyland (260 Overlook Rd): preschool Wednesdays 10:30. Pack Memorial downtown: toddler Tuesdays 10:30, but closed weekends. Schedules reset each season; the calendar link has the current grid. The easiest items on this whole page.</p>
+          <div class="meta"><span class="tag free">Free</span><span class="tag kids">0-5</span><span class="tag close">10 min</span></div>
+        </div>
+        <div class="card">
+          <h4>Bowling, climbing, movies</h4>
+          <p class="where">West Asheville + Biltmore Park</p>
+          <p>Sky Lanes (1477 Patton Ave, since 1963, from 1 pm daily; registered kids get two free games a day all summer through Kids Bowl Free, shoes extra). Cultivate Climbing's two gyms take supervised kids from about 5; have the parents sign the waiver online first. Regal Biltmore Grande, 10 minutes, has recliners and the summer $1-2 kids' matinee series. And the $3 second-run screen at Asheville Pizza &amp; Brewing remains the best value in town.</p>
+          <div class="meta"><span class="tag kids">4-12</span><span class="tag rain">Rainy day</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kid-outdoor">
+      <p class="kicker">Outdoors</p>
+      <h2><span class="ic">☀️</span> The open-air defaults</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Lake Julian Park · the 90-minute answer</h4>
+          <p class="where">37 Lake Julian Rd, Arden · under 10 min · 828-684-0376</p>
+          <p>The closest real park to your house: pirate-ship playground (with a wheelchair swing), gaga ball pit, paddle boats at $8 per half hour, picnic shelters, shade trees, close parking, restrooms. Playground 2-10, paddle boats best 6-up with a grandparent aboard, $4 fishing permits for the patient ones.</p>
+          <div class="meta"><span class="tag close">10 min</span><span class="tag free">Park free</span><span class="tag kids">2-12</span></div>
+        </div>
+        <div class="card">
+          <h4>WNC Nature Center</h4>
+          <p class="where">75 Gashes Creek Rd · 828-259-8080 · <a href="https://wildwnc.org">wildwnc.org</a></p>
+          <p>The single most reliable all-ages outing: black bears, red wolves, otters, red pandas, a barnyard for the littles. Daily 10-4:30, adults $16.95, kids 3-12 $12.95, cashless. The paved loop climbs more than you expect, with frequent benches; two hours covers it. The Gashes Creek Bridge is still out, so follow the posted detour and allow 10 extra minutes.</p>
+          <div class="meta"><span class="tag kids">2-12</span><span class="tag mod">$13-17</span></div>
+        </div>
+        <div class="card">
+          <h4>Biltmore with the grandkids · you already pay for this</h4>
+          <p class="where">Antler Hill Village · <a href="https://www.biltmore.com/activity/pisgah-playground/">biltmore.com</a></p>
+          <p>Pisgah Playground (climbing logs, lookout tower, sand, musical instruments) plus the Farmyard (goats, chickens, horses, goat-brushing demos), both included with your passes: drive in the Lodge Gate, park at Antler Hill, playground, farmyard, creamery ice cream, home by nap time. Save the house tour for the 10-12s.</p>
+          <div class="meta"><span class="tag close">5 min</span><span class="tag free">With pass</span><span class="tag kids">2-8</span></div>
+        </div>
+        <div class="card">
+          <h4>Splasheville</h4>
+          <p class="where">Pack Square Park, downtown · free</p>
+          <p>The downtown splash pad, daily 9 to 8:30 through the warm season. Towels, dry clothes, a bench on the shady side, and AMOS two blocks away for the second act. With only one city pool running this summer, this is the main free water play in town.</p>
+          <div class="meta"><span class="tag free">Free</span><span class="tag kids">1-9</span><span class="tag season">Summer</span></div>
+        </div>
+        <div class="card">
+          <h4>Apple orchards · all three are open now</h4>
+          <p class="where">Hendersonville + Flat Rock, ~30-45 min</p>
+          <p>Grandad's (2951 Chimney Rock Rd, daily 8-6, the flattest walking; apple cannon opens after Labor Day; hot cider donuts all day). Justus (187 Garren Rd: cow train, jumping pillow, fried apple pies). Sky Top (1193 Pinnacle Mountain Rd, Flat Rock: bee train, bamboo forest, gem flume; the steepest hillside of the three). Weekday mornings beat September weekends by a mile. Wagons help more than strollers.</p>
+          <div class="meta"><span class="tag kids">2-12</span><span class="tag free">Free entry</span><span class="tag season">Jul-Dec</span></div>
+        </div>
+        <div class="card">
+          <h4>Fall calendar, already booked by nature</h4>
+          <p class="where">Fairview + west Asheville</p>
+          <p>Eliada Corn Maze (49 Compton Dr): September 25 to November 1, Fri 3-7, Sat 10-7, Sun 10-6, an 8-acre maze plus a mini maze and jumping pillow, proceeds to Eliada's children's services. Hickory Nut Gap Farm (Fairview, 25 min): fall festivities September 20 to November 9 with hayrides, trike track, and baby pigs. Elk bugling at Cataloochee runs mid-September through October for the 6-12s who can handle a dusk drive home.</p>
+          <div class="meta"><span class="tag kids">3-12</span><span class="tag season">Fall</span></div>
+        </div>
+      </div>
+      <div class="callout"><strong>Do not drive a kid to Carrier Park.</strong> The west side (playground, courts, fields) is still closed, and the $63 million riverfront rebuild runs in phases for years. Open alternatives: Lake Julian, Fletcher Community Park (85 Howard Gap Rd, big playground and a flat paved loop, 15 minutes), and the Estate's Pisgah Playground.</div>
+    </section>
+
+    <section class="section" id="kid-big">
+      <p class="kicker">Bigger outings</p>
+      <h2><span class="ic">⚾</span> The treat tier</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Asheville Tourists at HomeTrust Park · 3 weeks left</h4>
+          <p class="where">30 Buchanan Pl · <a href="https://www.milb.com/asheville">milb.com/asheville</a></p>
+          <p>McCormick Field got a $40 million renovation and a new name in April; if the grandkids haven't seen it since 2024, the park itself is the show. The final 2026 home series runs September 1-6 against Bowling Green, so the window is now. Buy through the team site; evening games dodge the heat. Ages 5-12; toddlers last about four innings, which is fine, so do they.</p>
+          <div class="meta"><span class="tag kids">5-12</span><span class="tag date">Ends ~Sep 6</span><span class="tag cheap">~$10-19</span></div>
+        </div>
+        <div class="card">
+          <h4>Gem mining · maximum fun per grandparent calorie</h4>
+          <p class="where">Hendersonville + Pisgah Forest</p>
+          <p>Elijah Mountain Gem Mine (2120 Brevard Rd, Hendersonville, 828-692-6560): daily 10-6 year-round, covered and indoor flumes so it works in rain, buckets from $12.50, goats to feed. You sit on a bench at the flume the entire time while they get rich. Pisgah Forest Gem Mine pairs with a DuPont waterfall day.</p>
+          <div class="meta"><span class="tag kids">3-12</span><span class="tag rain">Covered flumes</span><span class="tag cheap">From $12.50</span></div>
+        </div>
+        <div class="card">
+          <h4>The Polar Express, Bryson City · book now</h4>
+          <p class="where">GSMR Depot, Bryson City · 800-872-4681 · <a href="https://gsmr.com/the-polar-express/">gsmr.com</a></p>
+          <p>2026 tickets are on sale already and the good classes sell out: Coach to about $51, First Class to $288, rides November-December, 75 minutes each way in the car plus arrive-an-hour-early. Sweet spot is ages 3-8 in pajamas; book an afternoon departure and expect sleeping kids on the drive home. Tweetsie is 2 hours each way; let the parents own that one.</p>
+          <div class="meta"><span class="tag kids">3-8</span><span class="tag date">On sale now</span><span class="tag mod">$51-288</span></div>
+        </div>
+        <div class="card">
+          <h4>Sliding Rock, ropes, caverns, Cherokee</h4>
+          <p class="where">The 7-to-12 circuit</p>
+          <p>Sliding Rock's lifeguard season ends September 7 ($5, swimmers 7-up, you run the towel station on the viewing deck). Treetops Adventure Park: 7-and-ups climb solo while you watch; a 4-6 year old on KidZip needs an adult on the course, so recruit a parent. Linville Caverns is 52 degrees and rain-proof (adults $15, kids $13, closed Tue-Wed). Cherokee pairs the renovated tribal museum with the Oconaluftee Indian Village living-history loop (adults $25, kids 6-11 $15, Tue-Sat through Oct 31).</p>
+          <div class="meta"><span class="tag kids">6-12</span></div>
+        </div>
+      </div>
+    </section>
+    <p class="backtop"><a href="#home">← Back to Start</a></p>
+  </div>
+</section>
+<section class="guidesec" id="mkt" data-guide hidden>
+  <div class="wrap">
+    <div class="guidehead">
+      <p class="kicker">Guide</p>
+      <h2 class="guidetitle" style="font-family:var(--serif);color:var(--navy)">🧺 Markets</h2>
+      <p class="homeintro">There is a real farmers market within reach six days a week, and the closest one sets up Thursday afternoons at Biltmore Park, ten minutes away. The master list for season changes is the ASAP Local Food Guide at <a href="https://appalachiangrown.org/">appalachiangrown.org</a>.</p>
+    </div>
+
+    <section class="section" id="mkt-grid">
+      <p class="kicker">The weekly grid</p>
+      <h2><span class="ic">🥕</span> Farmers markets by day</h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Day</th><th>Market</th><th>Hours + season</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td class="mo">Daily</td><td><a href="https://www.ncagr.gov/divisions/marketing/farmers-markets-agricultural-centers/western-north-carolina-farmers-market/">WNC Farmers Market</a></td><td>8-5, year-round</td><td>570 Brevard Rd · the wholesale-scale anchor, 10 min</td></tr>
+          <tr><td class="mo">Tue</td><td><a href="https://www.westashevilletailgatemarket.com/">West Asheville Tailgate</a></td><td>3:30-6:30, Apr-Nov</td><td>718 Haywood Rd</td></tr>
+          <tr><td class="mo">Tue/Thu/Sat</td><td id="mkt-curb"><a href="https://hendersoncountycurbmarket.com/">Henderson County Curb Market</a></td><td>~8-2 (call to confirm); Sat only in winter</td><td>221 N Church St, Hendersonville · operating since 1924, vendors must be county residents. Worth the drive on its own</td></tr>
+          <tr><td class="mo">Wed</td><td><a href="https://appalachiangrown.org/listing/show/1111-river-arts-district-farmers-market">River Arts District Market</a></td><td>3-6, Apr-Oct (moves indoors in winter; the only year-round weekday market)</td><td>New Belgium Brewing, 21 Craven St · the post-Helene location</td></tr>
+          <tr><td class="mo">Wed</td><td><a href="https://weavervillemarket.com/">Weaverville Tailgate</a></td><td>3-6, Apr-Oct</td><td>60 Lakeshore Dr, Weaverville</td></tr>
+          <tr><td class="mo">Thu</td><td><strong>Biltmore Park Farmers Market</strong></td><td>3-6, May-Oct</td><td>Biltmore Park Town Square · <strong>the closest one to your house</strong></td></tr>
+          <tr><td class="mo">Fri</td><td>East Asheville Tailgate</td><td>3-6, spring-fall</td><td>954 Tunnel Rd (Groce UMC lot)</td></tr>
+          <tr><td class="mo">Sat</td><td><a href="https://asapconnections.org/">Asheville City Market</a></td><td>9-12 Apr-Dec; 10-1 winter; year-round</td><td>52 N Market St, downtown</td></tr>
+          <tr><td class="mo">Sat</td><td><a href="https://northashevilletailgatemarket.com/">North Asheville Tailgate</a></td><td>8-12 Apr-Nov; 10-1 winter</td><td>UNCA Commuter Lot C, 3300 University Heights · the region's oldest tailgate market</td></tr>
+          <tr><td class="mo">Sat</td><td><a href="https://blackmountainmarket.org/">Black Mountain Tailgate</a></td><td>9-12 May-Nov</td><td>130 Montreat Rd, Black Mountain</td></tr>
+          <tr><td class="mo">Sat</td><td><a href="https://www.hendersonvillenc.gov/events/hendersonville-farmers-market">Hendersonville Farmers Market</a></td><td>8-1, May-Oct</td><td>Historic Train Depot, 650 Maple St</td></tr>
+          <tr><td class="mo">Sat</td><td><a href="https://transylvaniafarmersmarket.com/">Transylvania Farmers Market</a></td><td>9-12 May-Oct; 10-12 winter; year-round</td><td>Downtown Brevard</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="section" id="mkt-antiques">
+      <p class="kicker">Not food</p>
+      <h2><span class="ic">🪑</span> Antiques on your side of town, and the holiday circuit</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Antique Tobacco Barn</h4>
+          <p class="where">75 Swannanoa River Rd · 828-252-7291 · <a href="https://www.atbarn.com/">atbarn.com</a></p>
+          <p>77,000 square feet, 75-plus dealers, an espresso bar, open daily 10-6. The rainy-afternoon institution, eight minutes from home.</p>
+          <div class="meta"><span class="tag close">8 min</span><span class="tag rain">Rainy day</span><span class="tag free">Free to wander</span></div>
+        </div>
+        <div class="card">
+          <h4>The Biltmore-corridor cluster</h4>
+          <p class="where">Fairview Rd + Sweeten Creek Rd</p>
+          <p>Screen Door (115 Fairview Rd: antiques, books, garden) and Sweeten Creek Antiques (115 Sweeten Creek Rd) both sit on your direct routes; both had unreachable websites when checked, so status is unverified: drive past rather than plan around. Smiley's Flea Market (5360 Hendersonville Rd, Fletcher) runs weekends for the full flea experience. The Landrum SC antiques cluster (Day Trips tab) is the destination version.</p>
+          <div class="meta"><span class="tag close">10 min</span></div>
+        </div>
+        <div class="card">
+          <h4>The Big Crafty · December 5-6</h4>
+          <p class="where">Harrah's Cherokee Center, downtown · <a href="https://www.thebigcrafty.com/">thebigcrafty.com</a></p>
+          <p>The region's big indie craft fair: noon to 6 both days, Saturday is a $10 preview day, Sunday free. Holiday shopping solved in one room.</p>
+          <div class="meta"><span class="tag date">Dec 5-6</span><span class="tag rain">Indoors</span></div>
+        </div>
+        <div class="card">
+          <h4>Studio-tour weekends</h4>
+          <p class="where">Weaverville + the Toe River valley</p>
+          <p>The Weaverville Art Safari runs twice a year (spring 2026 was April 25-26; the fall date posts at <a href="https://weavervilleartsafari.com/">weavervilleartsafari.com</a>, historically early November). The Toe River winter Studio Tour is traditionally the first December weekend, likely Dec 4-6, confirm at <a href="https://toeriverarts.org/">toeriverarts.org</a>. Both are free, self-guided drives into working studios.</p>
+          <div class="meta"><span class="tag free">Free</span><span class="tag season">Spring + fall</span></div>
+        </div>
+      </div>
+    </section>
+    <p class="backtop"><a href="#home">← Back to Start</a></p>
+  </div>
+</section>
+<section class="guidesec" id="day" data-guide hidden>
+  <div class="wrap">
+    <div class="guidehead">
+      <p class="kicker">Guide</p>
+      <h2 class="guidetitle" style="font-family:var(--serif);color:var(--navy)">🚗 Day Trips</h2>
+      <p class="homeintro">Off the beaten path, easy-paced, and honest about the storm: Marshall and Hot Springs want visitors and your lunch money is recovery aid; Chimney Rock and Lake Lure are finally back; the Roan rhododendron gardens are not. Each trip below has a hook, a lunch, and a walk.</p>
+    </div>
+
+    <section class="section" id="day-north">
+      <p class="kicker">North, along the river</p>
+      <h2><span class="ic">🏞️</span> The French Broad corridor</h2>
+      <div class="grid cols-2">
+        <div class="card" id="day-marshall">
+          <h4>Marshall · 35 min</h4>
+          <p class="where">US 25/70 north · <a href="https://www.exploremarshallnc.com/">exploremarshallnc.com</a></p>
+          <p>A one-street river town Helene nearly erased, rebuilt as Madison County's art-and-music hub; about half of downtown is back and glad to see you. Lunch at Zadie's at the Old Marshall Jail (33 Baileys Branch Rd, Wed-Sun, patio on the French Broad, in NC's oldest operating jail), a beer at Mad Co. Brew House, and Flow gallery if it's open (call first). Star Taco is the Star Diner team's comeback.</p>
+          <div class="meta"><span class="tag season">Wed-Sun for Zadie's</span></div>
+        </div>
+        <div class="card">
+          <h4>Hot Springs · 1 hr</h4>
+          <p class="where">Past Marshall on US 25/70 · <a href="https://www.hotspringsnc.org/">hotspringsnc.org</a></p>
+          <p>The only natural hot mineral springs in North Carolina: private outdoor tubs on the bank of Spring Creek, open seven days, book a tub time ahead by phone. Diner lunch at the Smoky Mountain Diner, and the Appalachian Trail runs down the town sidewalk if you want a river out-and-back. Come home over NC 209, "The Rattler," 36 miles of coves and farm valleys.</p>
+          <div class="meta"><span class="tag mod">Tub fees</span></div>
+        </div>
+        <div class="card">
+          <h4>Burnsville + Penland · ~1 hr 10</h4>
+          <p class="where">US 19E northeast</p>
+          <p>The Toe River valley holds one of the densest concentrations of working craft artists in America. The Penland School of Craft gallery is free (call for the week's hours, 828-765-2359), Toe River Arts in Spruce Pine runs Tue-Sat 10:30-5, and Burnsville's square has Pig and Grits and the Garden Deli for lunch. The winter studio tour is traditionally the first December weekend.</p>
+          <div class="meta"><span class="tag free">Galleries free</span></div>
+        </div>
+        <div class="card">
+          <h4>Little Switzerland loop · ~1 hr</h4>
+          <p class="where">Parkway MP 328-334</p>
+          <p>Three stops within 15 minutes of each other: the Orchard at Altapass (MP 328.3, free, live mountain music every weekend afternoon through October, hayrides through century-old orchard rows), Emerald Village (a real underground mine museum with gem flumes; black-light tours remaining Sept 5, Sept 19, Oct 10, 17, 24 at $22), and the Switzerland Cafe at the exit. A top-tier leaf drive in October, construction trucks notwithstanding.</p>
+          <div class="meta"><span class="tag kids">Grandkid crossover</span><span class="tag season">Through Oct</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="day-south">
+      <p class="kicker">South and east</p>
+      <h2><span class="ic">🍑</span> The gentle side</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Saluda · 40 min</h4>
+          <p class="where">I-26 east, exit 59 · <a href="https://saluda.com/">saluda.com</a></p>
+          <p>Two blocks of 1890s railroad town at the top of the steepest mainline rail grade in the country. Wildflour Bake Shop (Wed-Sun mornings, Friday pizza night 5-8), then the quarter-mile glen walk at Pearson's Falls, reopened July 24 after 20 months, reservations required. The Purple Onion covers dinner with live music Thursdays and Saturdays.</p>
+          <div class="meta"><span class="tag cheap">Cheap day</span></div>
+        </div>
+        <div class="card">
+          <h4>Tryon + Landrum SC · 50 min</h4>
+          <p class="where">I-26 east</p>
+          <p>Horse country that largely dodged Helene: the 1938 single-screen Tryon Theatre, galleries and antique shops on Trade Street, and that improbable restaurant row (Newman's, Soulisa's Thai, La Guinguette). Ten minutes further, Landrum's three antique markets sit within a quarter mile of each other. FENCE's free trails add the walk.</p>
+          <div class="meta"><span class="tag free">Browsing is free</span></div>
+        </div>
+        <div class="card">
+          <h4>Chimney Rock + Lake Lure · 50 min</h4>
+          <p class="where">US 74A · <a href="https://www.ncparks.gov/state-parks/chimney-rock-state-park">ncparks.gov</a></p>
+          <p>Both finally back: the park reopened seven days a week (timed-entry reservations required, book before you drive; $17 adults, elevator running), US 64/74A reopened in March after 18 months, and the lake itself reopened mid-2026 after 20 months of debris removal. The village is rebuilding in stages, so expect construction and cheer it on. The Flowering Bridge gardens are free and flat.</p>
+          <div class="meta"><span class="tag date">Reserve entry</span><span class="tag mod">$17</span></div>
+        </div>
+        <div class="card">
+          <h4>Black Mountain + Brevard · 20-45 min</h4>
+          <p class="where">The reliable pair</p>
+          <p>Black Mountain: rocking-chair Main Street, Hell or High Water for dinner, Saturday market. Note LEAF moved: the fall 2026 festival runs October 16-18 at Deerfields in Mills River, not Lake Eden. Brevard: white squirrels around the college, City Lights-grade browsing downtown, live music most nights at 185 King Street (Honky Tonk Night with a 6 pm line-dancing lesson every second Thursday), and roadside Looking Glass Falls on the way into Pisgah.</p>
+          <div class="meta"><span class="tag close">Easy repeats</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="day-west">
+      <p class="kicker">West and far</p>
+      <h2><span class="ic">🚂</span> The long ones</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Sylva + Dillsboro · 1 hr</h4>
+          <p class="where">US 23/74 west</p>
+          <p>The courthouse-on-the-hill Main Street with the region's best small bookstore, City Lights (3 E Jackson St, café downstairs), Innovation Brewing, and tiny Dillsboro's Dogwood Crafters co-op two miles on. A bookstore-lunch-browse day with mountain scenery the whole drive.</p>
+          <div class="meta"><span class="tag cheap">Cheap day</span></div>
+        </div>
+        <div class="card">
+          <h4>Cherokee · 1 hr 15</h4>
+          <p class="where">589 + 645 Tsali Blvd · <a href="https://motcp.org/visit/location-hours/">motcp.org</a></p>
+          <p>The Eastern Band's cultural district in walking distance of itself: the renovated Museum of the Cherokee People (daily 9-5), Qualla Arts and Crafts (the country's oldest Native American art co-op, seven days, free), and "Unto These Hills" under the stars through August 22, about ten shows left this season. Harrah's is adjacent when you want dinner-and-a-show polish.</p>
+          <div class="meta"><span class="tag date">Drama ends Aug 22</span></div>
+        </div>
+        <div class="card">
+          <h4>Abingdon VA · 2 hrs, make it an overnight</h4>
+          <p class="where">I-26 to I-81 · <a href="https://bartertheatre.com/">bartertheatre.com</a></p>
+          <p>The Barter Theatre's repertory schedule means a matinee and an evening show in one visit: Come From Away through Nov 1, Dracula and Kings Mountain from mid-September. The lower 17 miles of the Virginia Creeper Trail (Abingdon to Damascus, gentle rail grade) are open now; the storm-destroyed upper half reopens March 31, 2027.</p>
+          <div class="meta"><span class="tag mod">Overnight</span></div>
+        </div>
+        <div class="card">
+          <h4>Scenic drives you may not have done</h4>
+          <p class="where">Pick a Sunday</p>
+          <p>NC 209 "The Rattler" from Lake Junaluska to Hot Springs, 200-plus curves of coves and farmland. NC 215 from Lake Logan over the Parkway toward Rosman, waterfalls near the road. Heintooga Ridge Road off the Parkway near Soco Gap: the paved spur to the mile-high overlook and picnic area is open; the one-way gravel Round Bottom descent was listed as TBD this season, so plan to return the way you came. Greenville SC (75 min: Falls Park, the Liberty Bridge) remains the polished fallback when you want a city afternoon.</p>
+          <div class="meta"><span class="tag free">Free</span></div>
+        </div>
+      </div>
+      <div class="callout"><strong>One closure to respect:</strong> the Roan Mountain rhododendron gardens, Roan High Bluff, and the Cloudland Trail are closed into 2026 for repairs. The Carvers Gap balds walk next door is open and is the better walk anyway: a mile of open meadow on the Appalachian Trail with limited parking, so go weekday mornings. June 2027 is the next bloom window; the Bakersville Rhododendron Festival runs the third June weekend.</div>
+    </section>
+    <p class="backtop"><a href="#home">← Back to Start</a></p>
+  </div>
+</section>
+<section class="guidesec" id="cal" data-guide hidden>
+  <div class="wrap">
+    <div class="guidehead">
+      <p class="kicker">Guide</p>
+      <h2 class="guidetitle" style="font-family:var(--serif);color:var(--navy)">📅 Calendar</h2>
+      <p class="homeintro">The week below is computed fresh every time you open this page: dated events plus the weekly rhythms (markets, lecture nights, music series) that land on each day. The month cards run a full year ahead. Dates marked "pattern" follow the organizer's usual habit and deserve one confirming click.</p>
+    </div>
+
+    <section class="section" id="cal-week">
+      <p class="kicker">Computed today</p>
+      <h2><span class="ic">🗓️</span> This week</h2>
+      <div class="grid cols-2" id="cal-week-list"></div>
+    </section>
+
+    <section class="section" id="cal-months">
+      <p class="kicker">The year ahead</p>
+      <h2><span class="ic">🍂</span> Month by month</h2>
+      <div class="calgrid" id="cal-year">
+        <div class="mcard" data-m="7"><h4>August 2026</h4><ul>
+          <li>Shindig on the Green: Sat Aug 15, 22, 29, free, 7 pm, Pack Square</li>
+          <li>OLLI fall lottery closes Sun Aug 17; open registration Aug 31</li>
+          <li>Wortham season on-sale Thu Aug 20, 10 am</li>
+          <li>Downtown After 5: Fri Aug 21, New Orleans Night</li>
+          <li>Asheville Film Festival Aug 21-23, Masonic Temple</li>
+          <li>"Unto These Hills" final shows through Aug 22</li>
+          <li>Gregory Alan Isakov at Hellbender Aug 28</li>
+        </ul></div>
+        <div class="mcard" data-m="8"><h4>September 2026</h4><ul>
+          <li>WAC lecture: Japan, Tue Sept 1, 7 pm, Reuter Center</li>
+          <li>Tourists' final homestand Sept 1-6, HomeTrust Park</li>
+          <li>Melissa Etheridge at Cherokee, Fri Sept 4</li>
+          <li>NC Apple Festival, Hendersonville, Sept 4-7</li>
+          <li>Symphony in the Park, free, Sun Sept 6</li>
+          <li>Apple cannons open after Labor Day; Mountain State Fair Sept 11-20; Goombay Sept 11-13</li>
+          <li>Steep Canyon Rangers at Brevard Sept 11 · Ray LaMontagne (16) · ZZ Top (20) · Gov't Mule (25), Greenville/Hellbender</li>
+          <li>OLLI fall term opens Sept 21 · Eliada maze from Sept 25 · Romeo &amp; Juliet, Montford, Sept 4-26</li>
+        </ul></div>
+        <div class="mcard" data-m="9"><h4>October 2026</h4><ul>
+          <li>Winter Lights tickets on sale Oct 1 at noon: it sells out</li>
+          <li>WAC lecture: U.S.-China, Tue Oct 6</li>
+          <li>Jewish Film Festival opens Oct 10, UNCA</li>
+          <li>Leaf color: high balds Oct 1-9, town the third-fourth week</li>
+          <li>LEAF at Deerfields, Mills River, Oct 16-18</li>
+          <li>Indigo Girls, Peace Center, Fri Oct 30</li>
+          <li>Emerald Village black-light mine tours Oct 10, 17, 24</li>
+          <li>Elk bugling at Cataloochee all month</li>
+        </ul></div>
+        <div class="mcard" data-m="10"><h4>November 2026</h4><ul>
+          <li>Winter Lights opens Nov 13 (through Jan 3)</li>
+          <li>WAC lecture Tue Nov 10 · Hayes Carll at the Grey Eagle Nov 4</li>
+          <li>Keb' Mo' (8) and Blackberry Smoke (5), Peace Center</li>
+          <li>Polar Express rides begin, Bryson City</li>
+          <li>Flat Rock Playhouse Christmas opens Nov 27</li>
+          <li>Weaverville Art Safari fall weekend, pattern: early Nov</li>
+          <li>Wynonna tours Oct 8-Nov 21; watch for a Bristol VA date</li>
+        </ul></div>
+        <div class="mcard" data-m="11"><h4>December 2026</h4><ul>
+          <li>WAC lecture: U.S.-U.K., Tue Dec 1</li>
+          <li>Jacob Marley's Christmas Carol, NC Stage, Dec 2-20</li>
+          <li>The Big Crafty, Dec 5-6, Harrah's Cherokee Center</li>
+          <li>Toe River winter studio tour, pattern: Dec 4-6</li>
+          <li>Handel's Messiah, Asheville Symphony, Dec 19</li>
+          <li>Biltmore Candlelight evenings all month</li>
+        </ul></div>
+        <div class="mcard" data-m="0"><h4>January 2027</h4><ul>
+          <li>Winter Lights runs through Jan 3</li>
+          <li>OLLI winter term registration; catalog posts mid-fall</li>
+          <li>Flat Rock announces its 2027 season, incl. Music on the Rock tributes</li>
+          <li>Carmina Burana with projection art, Jan 30</li>
+          <li>Quiet-season pattern: Fine Arts matinees, Grove Park piano, Curb Market Saturdays</li>
+        </ul></div>
+        <div class="mcard" data-m="1"><h4>February 2027</h4><ul>
+          <li>Jeeves comedy at NC Stage, Feb 3-28</li>
+          <li>Winter market rhythm: City Market and North Asheville Sat mornings, RAD indoors Wed</li>
+          <li>Pattern: Music on the Rock tribute weekends begin at Flat Rock</li>
+        </ul></div>
+        <div class="mcard" data-m="2"><h4>March 2027</h4><ul>
+          <li>Herb Alpert (19) and Kenny Wayne Shepherd (22), Peace Center</li>
+          <li>Virginia Creeper Trail fully reopens Mar 31: book the Abingdon overnight</li>
+          <li>Pattern: TEDx Asheville, spring edition</li>
+          <li>Greenways wake up; Arboretum first-Tuesday $10 parking all year</li>
+        </ul></div>
+        <div class="mcard" data-m="3"><h4>April 2027</h4><ul>
+          <li>Tailgate markets reopen: West Asheville Tue, RAD Wed, North Asheville + City Sat</li>
+          <li>Biltmore Bandstand music returns (pattern: early Apr)</li>
+          <li>Weaverville Art Safari spring weekend, pattern: late Apr</li>
+          <li>Biltmore tulips; Estate at its best before the summer crowds</li>
+        </ul></div>
+        <div class="mcard" data-m="4"><h4>May 2027</h4><ul>
+          <li>Splasheville opens; paddle boats at Lake Julian</li>
+          <li>Pattern: White Squirrel Weekend, Brevard, late May</li>
+          <li>Pattern: "Unto These Hills" opens in Cherokee</li>
+          <li>Montford Park Players' 55th season opens (pattern)</li>
+        </ul></div>
+        <div class="mcard" data-m="5"><h4>June 2027</h4><ul>
+          <li>Roan rhododendron bloom: Carvers Gap balds walk; Bakersville festival third weekend</li>
+          <li>Brevard Music Center 2027 season opens (on sale in winter)</li>
+          <li>Pattern: Toe River spring studio tour, first June weekend</li>
+          <li>Sliding Rock lifeguards return</li>
+        </ul></div>
+        <div class="mcard" data-m="6"><h4>July 2027</h4><ul>
+          <li>The 100th Mountain Dance and Folk Festival, pattern: late July. A landmark; get tickets early</li>
+          <li>Shindig on the Green Saturdays resume (pattern)</li>
+          <li>Brevard Music Center in full swing</li>
+          <li>Orchards begin opening late July</li>
+        </ul></div>
+      </div>
+      <p class="vnote">Verified dates come from organizer pages read August 12, 2026. "Pattern" items follow the organizer's published habit and should get one confirming look before you drive.</p>
+    </section>
+
+    <section class="section" id="cal-links">
+      <p class="kicker">Live sources</p>
+      <h2><span class="ic">🔗</span> The five calendars that stay current</h2>
+      <ul class="clean">
+        <li><a href="https://www.exploreasheville.com/events/">Explore Asheville events</a> · the broadest local feed</li>
+        <li><a href="https://mountainx.com/events/">Mountain Xpress Clubland</a> · every stage and club, weekly</li>
+        <li><a href="https://theorangepeel.net/events/">Orange Peel + Hellbender</a> · concert announcements land here first</li>
+        <li><a href="https://www.peacecenter.org/events/all">Peace Center</a> and <a href="https://www.caesars.com/harrahs-cherokee/shows">Harrah's Cherokee</a> · the seated big-act rooms</li>
+        <li><a href="https://buncombe.librarycalendar.com/events/list">Buncombe library calendar</a> · free talks and kids' programs, countywide</li>
+      </ul>
+    </section>
+    <p class="backtop"><a href="#home">← Back to Start</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Built August 12, 2026 for Carl and Stuart · Biltmore Forest, NC · with love from Elizabeth (and a research assistant)</div>
+    <div>Dates verified August 2026; the <a href="#cal-links">live calendars</a> stay current when this page ages.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var guides=['home','mus','ide','stg','eat','wlk','kid','mkt','day','cal'];
+  var fmap={free:'free',cheap:'cheap',close:'close',kids:'kids',rain:'rain'};
+  var current='home', filter='all';
+  var fbar=document.getElementById('filterbar');
+  var fcount=document.getElementById('fcount');
+
+  var nowlines=[
+    "It's January - Winter Lights runs through the 3rd, OLLI's winter catalog is out, and the Grove Park fireplaces earn their keep.",
+    "It's February - NC Stage has the comedy, Flat Rock announces its season, and the Saturday markets never actually stopped.",
+    "It's March - the greenways wake up, first-Tuesday Arboretum parking is $10, and TEDx usually lands this month.",
+    "It's April - tailgate markets reopen, the Bandstand music returns, and the Estate is at its best before the crowds.",
+    "It's May - Splasheville opens, paddle boats at Lake Julian, white squirrels in Brevard at month's end.",
+    "It's June - rhododendron on the Roan balds, Brevard Music Center opens, studio tours in the Toe River valley.",
+    "It's July - Shindig Saturdays, Brevard in full swing, and the first orchards open late in the month.",
+    "It's August - two Shindigs left, the Tourists' last homestand looms, and the OLLI lottery closes mid-month.",
+    "It's September - Apple Festival, Mountain State Fair, apple cannons, elk bugling, and Etheridge at Cherokee.",
+    "It's October - buy Winter Lights tickets on the 1st at noon, then chase the color downhill all month.",
+    "It's November - Winter Lights opens the 13th, Polar Express season, and the Playhouse Christmas from the 27th.",
+    "It's December - Big Crafty the first weekend, Jacob Marley at NC Stage, Messiah on the 19th."
+  ];
+
+  /* ---- dated events (verified 2026 unless noted; d single day, s/e range) ---- */
+  var EVENTS=[
+    {d:'2026-08-14',t:'Abacab (Genesis tribute), Orange Peel',href:'#mus-dated'},
+    {d:'2026-08-15',t:'Shindig on the Green, Pack Square, 7-10pm, free',href:'#mus-free'},
+    {d:'2026-08-17',t:'OLLI fall lottery registration closes today',href:'#ide-olli'},
+    {d:'2026-08-20',t:'Wortham 2026-27 season on sale, 10am',href:'#stg-theater'},
+    {s:'2026-08-21',e:'2026-08-22',t:'The Wood Brothers, Orange Peel',href:'#mus-dated'},
+    {d:'2026-08-21',t:'Downtown After 5, Pack Square, 5-9pm, free',href:'#mus-free'},
+    {s:'2026-08-21',e:'2026-08-23',t:'Asheville Film Festival, Masonic Temple',href:'#stg-film'},
+    {d:'2026-08-22',t:'Shindig on the Green, 7-10pm, free',href:'#mus-free'},
+    {s:'2026-08-17',e:'2026-08-22',t:'"Unto These Hills" final week, Cherokee, 8pm',href:'#day-west'},
+    {d:'2026-08-28',t:'Gregory Alan Isakov, Hellbender',href:'#mus-dated'},
+    {d:'2026-08-29',t:'Shindig on the Green: season finale, 7-10pm',href:'#mus-free'},
+    {d:'2026-08-31',t:'OLLI open registration begins',href:'#ide-olli'},
+    {d:'2026-09-01',t:'World Affairs Council: Japan, Reuter Center 7pm',href:'#ide-wac'},
+    {s:'2026-09-01',e:'2026-09-06',t:'Tourists final homestand, HomeTrust Park',href:'#kid-big'},
+    {d:'2026-09-04',t:'Melissa Etheridge, Harrah’s Cherokee',href:'#mus-dated'},
+    {s:'2026-09-04',e:'2026-09-07',t:'NC Apple Festival, Hendersonville',href:'#cal-months'},
+    {d:'2026-09-05',t:'Emerald Village black-light mine tour, 8:45pm, $22',href:'#day-north'},
+    {d:'2026-09-06',t:'Symphony in the Park, free, 7pm',href:'#mus-symph'},
+    {d:'2026-09-07',t:'Apple cannons open at Grandad’s',href:'#kid-outdoor'},
+    {d:'2026-09-11',t:'Steep Canyon Rangers + Sam Bush, Brevard Music Center',href:'#mus-dated'},
+    {s:'2026-09-11',e:'2026-09-20',t:'NC Mountain State Fair, Fletcher',href:'#cal-months'},
+    {s:'2026-09-11',e:'2026-09-13',t:'Goombay Festival, The Block downtown',href:'#cal-months'},
+    {d:'2026-09-16',t:'Ray LaMontagne, Peace Center',href:'#mus-dated'},
+    {d:'2026-09-18',t:'The Milk Carton Kids, Orange Peel',href:'#mus-dated'},
+    {d:'2026-09-19',t:'Emerald Village black-light tour, 8:30pm',href:'#day-north'},
+    {d:'2026-09-20',t:'ZZ Top, Peace Center',href:'#mus-dated'},
+    {d:'2026-09-21',t:'OLLI fall term begins (through Nov 13)',href:'#ide-olli'},
+    {s:'2026-09-04',e:'2026-09-26',t:'Romeo and Juliet, Montford Park, Fri-Sun 7:30, free',href:'#stg-theater'},
+    {d:'2026-09-25',t:'Gov’t Mule + Ziggy Marley, Hellbender',href:'#mus-dated'},
+    {d:'2026-09-26',t:'Houndmouth + Molly Tuttle, Hellbender',href:'#mus-dated'},
+    {s:'2026-09-25',e:'2026-11-01',t:'Eliada Corn Maze, Fri-Sun',href:'#kid-outdoor'},
+    {s:'2026-09-20',e:'2026-11-09',t:'Hickory Nut Gap fall farm, Fairview',href:'#kid-outdoor'},
+    {d:'2026-10-01',t:'Winter Lights tickets on sale, noon - it sells out',href:'#cal-months'},
+    {d:'2026-10-06',t:'World Affairs Council: U.S.-China, 7pm',href:'#ide-wac'},
+    {d:'2026-10-10',t:'Jewish Film Festival opens, UNCA',href:'#stg-film'},
+    {d:'2026-10-10',t:'Bright Eyes, Orange Peel',href:'#mus-dated'},
+    {d:'2026-10-10',t:'Emerald Village black-light tour, 8pm',href:'#day-north'},
+    {d:'2026-10-15',t:'Allison Russell, Orange Peel',href:'#mus-dated'},
+    {s:'2026-10-16',e:'2026-10-18',t:'LEAF Festival at Deerfields, Mills River',href:'#day-south'},
+    {d:'2026-10-17',t:'Emerald Village black-light tour, 7:45pm',href:'#day-north'},
+    {s:'2026-10-02',e:'2026-10-24',t:'The Hope of Oz, Montford Park, Fri-Sun, free',href:'#stg-theater'},
+    {d:'2026-10-23',t:'Collective Soul, Harrah’s Cherokee',href:'#mus-dated'},
+    {d:'2026-10-24',t:'Emerald Village black-light tour, 7:45pm',href:'#day-north'},
+    {d:'2026-10-30',t:'Indigo Girls, Peace Center',href:'#mus-dated'},
+    {d:'2026-11-04',t:'Hayes Carll, Grey Eagle',href:'#mus-dated'},
+    {d:'2026-11-05',t:'Blackberry Smoke, Peace Center',href:'#mus-dated'},
+    {d:'2026-11-08',t:'Keb’ Mo’, Peace Center',href:'#mus-dated'},
+    {d:'2026-11-10',t:'World Affairs Council lecture, 7pm',href:'#ide-wac'},
+    {s:'2026-11-13',e:'2027-01-03',t:'Winter Lights, NC Arboretum, nightly',href:'#cal-months'},
+    {s:'2026-11-27',e:'2026-12-20',t:'A Flat Rock Playhouse Christmas',href:'#stg-theater'},
+    {d:'2026-12-01',t:'World Affairs Council: U.S.-U.K., 7pm',href:'#ide-wac'},
+    {s:'2026-12-02',e:'2026-12-20',t:'Jacob Marley’s Christmas Carol, NC Stage',href:'#stg-theater'},
+    {s:'2026-12-05',e:'2026-12-06',t:'The Big Crafty, Harrah’s Cherokee Center, 12-6',href:'#mkt-antiques'},
+    {d:'2026-12-19',t:'Handel’s Messiah, Asheville Symphony',href:'#mus-symph'},
+    {s:'2026-08-26',e:'2026-11-01',t:'Come From Away, Barter Theatre, Abingdon',href:'#stg-theater'},
+    {d:'2027-01-30',t:'Carmina Burana, Asheville Symphony',href:'#mus-symph'},
+    {d:'2027-03-19',t:'Herb Alpert & The Tijuana Brass, Peace Center',href:'#mus-dated'},
+    {d:'2027-03-22',t:'Kenny Wayne Shepherd, Peace Center',href:'#mus-dated'},
+    {d:'2027-03-31',t:'Virginia Creeper Trail fully reopens',href:'#day-west'},
+    {d:'2027-04-22',t:'Kelli O’Hara with the Asheville Symphony',href:'#mus-symph'}
+  ];
+
+  /* ---- weekly rhythms: dow 0=Sun..6=Sat, months 0-based ---- */
+  var WEEKLY=[
+    {dow:6,months:[3,4,5,6,7,8,9,10],t:'North Asheville Tailgate Market, UNCA, 8am-12',href:'#mkt-grid'},
+    {dow:6,months:[0,1,2,3,4,5,6,7,8,9,10,11],t:'Asheville City Market downtown, 9am-12 (10-1 in winter)',href:'#mkt-grid'},
+    {dow:6,months:[0,1,2,3,4,5,6,7,8,9,10,11],t:'Henderson County Curb Market, Hendersonville (also Tue/Thu in season)',href:'#mkt-grid'},
+    {dow:3,months:[3,4,5,6,7,8,9],t:'River Arts District Market at New Belgium, 3-6pm',href:'#mkt-grid'},
+    {dow:3,months:[3,4,5,6,7,8,9],t:'Weaverville Tailgate Market, 3-6pm',href:'#mkt-grid'},
+    {dow:4,months:[4,5,6,7,8,9],t:'Biltmore Park Farmers Market, 3-6pm - the close one',href:'#mkt-grid'},
+    {dow:2,months:[3,4,5,6,7,8,9,10],t:'West Asheville Tailgate Market, 3:30-6:30pm',href:'#mkt-grid'},
+    {dow:5,months:[3,4,5,6,7,8,9],t:'East Asheville Tailgate Market, Tunnel Rd, 3-6pm',href:'#mkt-grid'},
+    {dow:5,months:[3,4,5,6,7,8,9],t:'Biltmore Bandstand live music, Antler Hill (also Sat)',href:'#mus-free'},
+    {dow:6,months:[3,4,5,6,7,8,9],t:'Sierra Nevada amphitheater lawn music, free (also Sun)',href:'#mus-free'}
+  ];
+
+  function pad(n){return (n<10?'0':'')+n;}
+  function iso(dt){return dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate());}
+  function renderWeek(){
+    var box=document.getElementById('cal-week-list');
+    if(!box) return;
+    var names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var today=new Date(); today.setHours(0,0,0,0);
+    var html='';
+    for(var i=0;i<7;i++){
+      var day=new Date(today.getTime()+i*86400000);
+      var key=iso(day), items=[];
+      EVENTS.forEach(function(ev){
+        if(ev.d===key || (ev.s && ev.s<=key && key<=ev.e)){
+          items.push('<li><a href="'+ev.href+'">'+ev.t+'</a></li>');
+        }
+      });
+      WEEKLY.forEach(function(w){
+        if(day.getDay()===w.dow && w.months.indexOf(day.getMonth())>=0){
+          items.push('<li><a href="'+w.href+'">'+w.t+'</a></li>');
+        }
+      });
+      var label=(i===0?'Today · ':(i===1?'Tomorrow · ':''))+names[day.getDay()]+' '+mons[day.getMonth()]+' '+day.getDate();
+      html+='<div class="card'+(i===0?' now':'')+'"><h4>'+label+'</h4>'+
+        (items.length?('<ul class="clean" style="font-size:.9rem">'+items.join('')+'</ul>')
+        :'<p class="small">Nothing dated - a good day for a <a href="#wlk">walk</a> or a <a href="#home-playbooks">playbook</a>.</p>')+'</div>';
+    }
+    box.innerHTML=html;
+  }
+
+  try{
+    var m=(new Date()).getMonth();
+    var nl=document.getElementById('nowline');
+    if(nl) nl.textContent=nowlines[m];
+    var mc=document.querySelectorAll('#cal-year .mcard');
+    mc.forEach(function(c){ if(parseInt(c.dataset.m,10)===m) c.classList.add('now'); });
+    renderWeek();
+  }catch(e){}
+
+  function applyFilter(){
+    if(current==='home'||current==='cal'){fbar.hidden=true;return;}
+    fbar.hidden=false;
+    var sec=document.getElementById(current);
+    var cards=sec.querySelectorAll('.card');
+    var shown=0,total=cards.length;
+    cards.forEach(function(c){
+      var ok = filter==='all' || c.querySelector('.tag.'+fmap[filter]);
+      c.style.display = ok?'':'none';
+      if(ok) shown++;
+    });
+    sec.querySelectorAll('.section').forEach(function(s){
+      var cs=s.querySelectorAll('.card');
+      if(cs.length){
+        var any=Array.prototype.some.call(cs,function(c){return c.style.display!=='none';});
+        s.style.display=any?'':'none';
+      }
+    });
+    fcount.textContent = (filter==='all') ? (total+' entries') : (shown+' of '+total+' entries');
+  }
+  function setFilter(f){
+    filter=f;
+    document.querySelectorAll('.chip').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+    applyFilter();
+  }
+  function show(id){
+    var g = guides.indexOf(id)>=0 ? id : (guides.indexOf(id.split('-')[0])>=0 ? id.split('-')[0] : 'home');
+    current=g;
+    document.querySelectorAll('[data-guide]').forEach(function(s){ s.hidden = (s.id!==g); });
+    document.querySelectorAll('.navlinks a').forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+g); });
+    setFilter('all');
+    window.scrollTo(0,0);
+    if(id!==g){ var t=document.getElementById(id); if(t){ setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'});},30); } }
+  }
+  document.querySelectorAll('.chip').forEach(function(b){ b.addEventListener('click',function(){ setFilter(b.dataset.f); }); });
+  window.addEventListener('hashchange',function(){ show(location.hash.slice(1)||'home'); });
+  show(location.hash.slice(1)||'home');
+})();
+</script>
+
+</body>
+</html>
